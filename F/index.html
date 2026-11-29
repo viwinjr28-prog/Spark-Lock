@@ -3665,23 +3665,60 @@ function reloadVisualIcons() {
     /* ---------- saved themes (Founders) ---------- */
     function loadThemes() { try { return JSON.parse(localStorage.getItem('viwinos_themes') || '[]'); } catch (e) { return []; } }
     function storeThemes(l) { try { localStorage.setItem('viwinos_themes', JSON.stringify(l)); } catch (e) {} }
-    async function saveTheme() {
-        if (needsHomeEditPin()) { requireHomeEditPin(saveTheme); return; }
-        if (!CAPS.themes) return;
-        const inp = document.getElementById('themeName'), name = inp.value.trim(), list = loadThemes();
-        if (!name) { toast('Give your theme a name first'); inp.focus(); return; }
-        const themeCap = CAPS.maxThemes || 12; if (list.length >= themeCap) { toast('You can keep up to ' + themeCap + ' themes — delete one first'); return; }
-        const id = 'th_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
-        const pick = {}; ['iconShape', 'iconStyle', 'accentGlow', 'wallDim', 'effect', 'effectAmount', 'lightMode', 'homeTextColor', 'liveWallAudio', 'fontPreset', 'fontName', 'fontScope'].forEach(k => pick[k] = settings[k]);
+    const THEME_SETTING_KEYS = [
+        'iconShape', 'iconStyle', 'accentGlow', 'wallDim', 'effect', 'effectAmount',
+        'lightMode', 'homeTextColor', 'liveWallAudio',
+        'fontPreset', 'fontName', 'fontFile', 'fontScope',
+        'showTitle', 'titleSize', 'greeting',
+        'clock24', 'showSeconds', 'showDate', 'clockSize',
+        'countdownOn', 'countdownLabel', 'countdownDate',
+        'cursorStyle', 'cursorSize', 'cursorHot', 'cursorFile',
+        'autoHide', 'wsAutoHide', 'hoverLift', 'focusMode', 'confetti', 'bounce', 'bootAnim', 'wsAnim', 'launchSplash'
+    ];
+    async function buildThemeObject(id, name) {
+        const pick = {};
+        THEME_SETTING_KEYS.forEach(k => pick[k] = settings[k]);
         const bg = localStorage.getItem('viwinos_bg_v16') || '';
         const ws = typeof activeProfile !== 'undefined' ? activeProfile : 'home';
         if (bg === 'local:wallpaper') {
             try { const wb = await idbGet('wallpaper:' + ws) || (ws === 'home' ? await idbGet('wallpaper') : null); if (wb instanceof Blob) await idbSet('theme_wall:' + id, wb); } catch (e) {}
         }
         try { const fb = await idbGet('font:' + ws) || (ws === 'home' ? await idbGet('font') : null); if (fb instanceof Blob) await idbSet('theme_font:' + id, fb); } catch (e) {}
-        list.push({ id, name, accent: getAccent(), accent2: getAccent2(), bg, tint: tintMode(), lightMode: !!settings.lightMode, homeTextColor: settings.homeTextColor || '', liveWallAudio: !!settings.liveWallAudio, set: pick,
-            liquid: !document.documentElement.classList.contains('lg-off'), dockOp: localStorage.getItem('viwinos_dock_opacity') || '0.15', dockScale: localStorage.getItem('viwinos_dock_scale') || '1' });
+        try { const cb = await idbGet('cursor:' + ws) || (ws === 'home' ? await idbGet('cursor') : null); if (cb instanceof Blob) await idbSet('theme_cursor:' + id, cb); } catch (e) {}
+        const titleEl = document.getElementById('desktopTitle');
+        const titleInp = document.getElementById('titleInput');
+        const desktopTitle = (titleInp && titleInp.value.trim()) || localStorage.getItem('viwinos_custom_desktop_title_v1') || (titleEl && titleEl.innerText.trim()) || 'SparkOS';
+        return {
+            id, name, desktopTitle, accent: getAccent(), accent2: getAccent2(), bg, tint: tintMode(),
+            lightMode: !!settings.lightMode, homeTextColor: settings.homeTextColor || '', liveWallAudio: !!settings.liveWallAudio,
+            set: pick, liquid: !document.documentElement.classList.contains('lg-off'),
+            dockOp: localStorage.getItem('viwinos_dock_opacity') || '0.15', dockScale: localStorage.getItem('viwinos_dock_scale') || '1'
+        };
+    }
+    async function saveTheme() {
+        if (needsHomeEditPin()) { requireHomeEditPin(saveTheme); return; }
+        if (!CAPS.themes) return;
+        const inp = document.getElementById('themeName'), name = inp.value.trim(), list = loadThemes();
+        if (!name) { toast('Give your theme a name first'); inp.focus(); return; }
+        const existingIdx = list.findIndex(t => (t.name || '').toLowerCase() === name.toLowerCase());
+        if (existingIdx >= 0) {
+            const id = list[existingIdx].id || ('th_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5));
+            list[existingIdx] = await buildThemeObject(id, name);
+            storeThemes(list); inp.value = ''; renderThemes(); toast('Updated theme “' + name + '”');
+            return;
+        }
+        const themeCap = CAPS.maxThemes || 12; if (list.length >= themeCap) { toast('You can keep up to ' + themeCap + ' themes — delete one first'); return; }
+        const id = 'th_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
+        list.push(await buildThemeObject(id, name));
         storeThemes(list); inp.value = ''; renderThemes(); toast('Saved full theme “' + name + '”');
+    }
+    async function updateSavedTheme(i) {
+        if (needsHomeEditPin()) { requireHomeEditPin(() => updateSavedTheme(i)); return; }
+        const list = loadThemes();
+        if (!list[i]) return;
+        const id = list[i].id || ('th_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5));
+        list[i] = await buildThemeObject(id, list[i].name);
+        storeThemes(list); renderThemes(); toast('Updated theme “' + list[i].name + '”');
     }
     async function applyTheme(i) {
         const t = loadThemes()[i]; if (!t) return;
@@ -3700,6 +3737,8 @@ function reloadVisualIcons() {
             try {
                 const fb = await idbGet('theme_font:' + t.id);
                 if (fb instanceof Blob) await idbSet('font:' + ws, fb);
+                const cb = await idbGet('theme_cursor:' + t.id);
+                if (cb instanceof Blob) await idbSet('cursor:' + ws, cb);
                 const wb = await idbGet('theme_wall:' + t.id);
                 if (wb instanceof Blob) {
                     await idbSet('wallpaper:' + ws, wb);
@@ -3712,7 +3751,15 @@ function reloadVisualIcons() {
         if (bg.startsWith('preset:')) choosePreset(bg.slice(7));
         else if (!bg) choosePreset('');
         else if (bg !== 'local:wallpaper') { localStorage.setItem('viwinos_bg_v16', bg); setWallpaper(bg); markPreset(); sampleWallpaper(); checkQuality(bg); }
-        applySettings(); syncControls(); toast('Applied “' + t.name + '”');
+        if ('desktopTitle' in t) {
+            const ttl = (t.desktopTitle || '').trim() || 'SparkOS';
+            localStorage.setItem('viwinos_custom_desktop_title_v1', ttl);
+            const dt = document.getElementById('desktopTitle'), ti = document.getElementById('titleInput');
+            if (dt) dt.innerText = ttl;
+            if (ti) ti.value = ttl;
+        }
+        if (typeof curKey !== 'undefined') curKey = '';
+        applySettings(); if (typeof applyCursor === 'function') applyCursor(); syncControls(); toast('Applied “' + t.name + '”');
     }
     function deleteTheme(i) { const l = loadThemes(); if (l[i] && confirm('Delete theme “' + l[i].name + '”?')) { l.splice(i, 1); storeThemes(l); renderThemes(); } }
     function renderThemes() {
@@ -3724,9 +3771,10 @@ function reloadVisualIcons() {
             const dot = document.createElement('div'); dot.className = 'theme-dot'; dot.style.background = t.accent;
             const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = t.name;
             const a = document.createElement('button'); a.type = 'button'; a.className = 's-btn primary'; a.textContent = 'Apply'; a.onclick = () => applyTheme(i);
+            const u = document.createElement('button'); u.type = 'button'; u.className = 's-btn'; u.textContent = 'Update'; u.onclick = () => updateSavedTheme(i);
             const ex = document.createElement('button'); ex.type = 'button'; ex.className = 's-btn'; ex.textContent = 'Export .zip'; ex.onclick = () => exportThemeZip(i);
             const d = document.createElement('button'); d.type = 'button'; d.className = 's-btn danger'; d.textContent = 'Delete'; d.onclick = () => deleteTheme(i);
-            row.append(dot, nm, a, ex, d); box.appendChild(row);
+            row.append(dot, nm, a, u, ex, d); box.appendChild(row);
         });
     }
 
@@ -3796,6 +3844,14 @@ function reloadVisualIcons() {
                     entries[0].data = JSON.stringify(cleanTheme, null, 2);
                     entries.push({ name: cleanTheme._fontFile, data: new Uint8Array(await fb.arrayBuffer()) });
                 }
+                const cb = await idbGet('theme_cursor:' + t.id);
+                if (cb instanceof Blob) {
+                    const cext = (cb.type && cb.type.split('/')[1] || 'png').replace(/[^a-z0-9]/gi, '') || 'png';
+                    cleanTheme._cursorFile = 'cursor.' + cext;
+                    cleanTheme._cursorType = cb.type || 'application/octet-stream';
+                    entries[0].data = JSON.stringify(cleanTheme, null, 2);
+                    entries.push({ name: cleanTheme._cursorFile, data: new Uint8Array(await cb.arrayBuffer()) });
+                }
             } catch (e) {}
         }
         const blob = makeZip(entries);
@@ -3825,7 +3881,10 @@ function reloadVisualIcons() {
             if (t._fontFile && filesMap[t._fontFile]) {
                 await idbSet('theme_font:' + newId, new Blob([filesMap[t._fontFile]], { type: t._fontType || 'application/octet-stream' }));
             }
-            delete t._wallFile; delete t._wallType; delete t._fontFile; delete t._fontType;
+            if (t._cursorFile && filesMap[t._cursorFile]) {
+                await idbSet('theme_cursor:' + newId, new Blob([filesMap[t._cursorFile]], { type: t._cursorType || 'application/octet-stream' }));
+            }
+            delete t._wallFile; delete t._wallType; delete t._fontFile; delete t._fontType; delete t._cursorFile; delete t._cursorType;
             const list = loadThemes();
             const cap = CAPS.maxThemes || 12;
             if (list.length >= cap) { alert('Theme list is full (max ' + cap + '). Delete one first.'); return; }
