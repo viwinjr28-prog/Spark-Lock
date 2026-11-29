@@ -457,6 +457,24 @@
         .todo-item .x { opacity: 0; cursor: var(--cur-link, pointer); color: rgba(255,255,255,0.7); padding: 0 4px; }
         .todo-item:hover .x { opacity: 1; }
 
+        /* v13.3 · YouTube widget */
+        #ytWidget { width: 196px; padding: 10px; gap: 7px; border-radius: 16px; }
+        .yt-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.1); }
+        .yt-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+        .yt-now { font-size: calc(11.5px * var(--fs, 1)); color: rgba(255,255,255,0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .yt-hint { font-size: calc(10.5px * var(--fs, 1)); color: rgba(255,255,255,0.55); line-height: 1.4; }
+        .yt-hint:empty { display: none; }
+        .yt-history { display: flex; flex-direction: column; gap: 3px; max-height: 96px; overflow: auto; }
+        #ytWidget .w-row button { padding: 5px 0; font-size: calc(10.5px * var(--fs, 1)); border-radius: 8px; }
+        #ytWidget .w-title { font-size: calc(9.5px * var(--fs, 1)); }
+        #ytWidget .todo-add input { font-size: calc(11px * var(--fs, 1)); padding: 6px 8px; }
+        #ytWidget .todo-add .w-add { width: 26px; height: 26px; font-size: 13px; }
+        .yt-history div { font-size: calc(11px * var(--fs, 1)); color: rgba(255,255,255,0.62); cursor: var(--cur-link, pointer); padding: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .yt-history div:hover { color: #fff; }
+
+
+
+
         /* v20.67 widget pack */
         .habit-streak { font-size: calc(12px * var(--fs, 1)); color: rgba(255,255,255,0.72); }
         .habit-list { display: flex; flex-direction: column; gap: 6px; }
@@ -1103,7 +1121,7 @@
     <div class="sparked-screen" id="sparkedScreen" aria-hidden="true">
         <svg class="sparked-star" viewBox="0 0 64 64"><path d="M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z" fill="#fff"/></svg>
         <div class="sparked-title">Sparked</div>
-        <div class="sparked-ver" id="sparkedVer">Version 13.2</div>
+        <div class="sparked-ver" id="sparkedVer">Version 13.3</div>
     </div>
     <div class="upd-card" id="updCard" role="status" aria-live="polite">
         <div class="upd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></div>
@@ -1226,6 +1244,16 @@
             <div class="w-title">Weather</div>
             <div id="wxBody"></div>
         </div>
+<div class="widget" id="ytWidget">
+            <div class="w-title">YouTube</div>
+            <div class="yt-stage"><iframe id="ytFrame" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen frameborder="0"></iframe></div>
+            <div class="yt-now" id="ytNow">Paste a YouTube link or ID</div>
+            <div class="yt-hint" id="ytHint"></div>
+            <div class="todo-add"><input type="text" id="ytInput" placeholder="YouTube link or video ID…" maxlength="200" onkeydown="if(event.key==='Enter') ytPlay()"><button type="button" class="w-add" onclick="ytPlay()">▶</button></div>
+            <div class="w-row"><button type="button" onclick="ytSeek(-10)">-10s</button><button type="button" class="go" onclick="ytToggle()">Play/Pause</button><button type="button" onclick="ytSeek(10)">+10s</button></div>
+            <div class="w-row"><button type="button" onclick="ytVolume(-10)">Vol −</button><button type="button" onclick="ytVolume(10)">Vol +</button><button type="button" onclick="ytOpenInBrowser()">Open</button><button type="button" onclick="ytClear()">Close</button></div>
+            <div class="yt-history" id="ytHistory"></div>
+        </div>
         <div class="widget" id="calendarWidget">
             <div class="cal-head"><button type="button" onclick="calNav(-1)">‹</button><span id="calTitle" title="Jump to today" onclick="calToday()"></span><button type="button" onclick="calNav(1)">›</button></div>
             <div class="cal-grid" id="calGrid"></div>
@@ -1298,7 +1326,7 @@
 </div><div class="s-row"><div class="s-l"><div class="s-lab">App launch splash</div><div class="s-sub">Show a brief frosted icon zoom before opening an app</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="launchSplash"><span></span></label></div></div><div class="s-cap">Feeling lucky?</div><div class="s-card"><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Surprise me</div><div class="s-sub">Random accent, wallpaper and effect</div></div><div class="s-c"><button type="button" class="s-btn primary" onclick="surpriseMe()">Shuffle my look</button></div></div></div></section><section class="s-pane" id="pane-themes"><div class="s-head"><div class="s-tile big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.4a4.6 4.6 0 0 0 4.6-4.6C22 6 17.5 2 12 2z"/></svg></div><h2>Themes</h2></div>
 <div id="themesBody"><div class="s-cap">Import theme</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Import .zip theme</div><div class="s-sub">Loads wallpaper, fonts, colours &amp; settings from a shared .zip</div></div><div class="s-c"><button type="button" class="s-btn primary" onclick="document.getElementById('themeZipInput').click()">Import .zip…</button><input type="file" id="themeZipInput" accept=".zip" hidden onchange="importThemeZip(this.files[0]); this.value=''"></div></div></div><div class="s-cap">Save your current look</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Theme name</div><div class="s-sub">Saves accent, wallpaper, effect, icon style and shape, glass and dock</div></div><div class="s-c"><input type="text" class="s-input" id="themeName" placeholder="e.g. Night Owl" maxlength="24" onkeydown="if(event.key==='Enter') saveTheme()"><button type="button" class="s-btn primary" onclick="saveTheme()">Save</button></div></div></div>
 <div class="s-cap">Your themes <span class="hint">· up to 12</span></div><div class="s-card" id="themeList"></div></div>
-</section><section class="s-pane" id="pane-widgets"><div class="s-head"><div class="s-tile big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg></div><h2>Widgets</h2></div><div class="s-cap">On the desktop</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Virtual Notebook</div><div class="s-sub">Multi-page lined notebook saved per workspace</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="notebook"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Quick Notes</div><div class="s-sub">A sticky note that saves as you type</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="notes"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Focus Timer</div><div class="s-sub">Pomodoro-style countdown with a chime</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="timer"><span></span></label></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">To-do list</div><div class="s-sub">Tick tasks off; saved on this device</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="todo"><span></span></label></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Quote of the day</div><div class="s-sub">A little nudge to start the day</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="quote"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Calendar</div><div class="s-sub">Month view with today highlighted</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="calendar"><span></span></label></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Weather</div><div class="s-sub">Search a city for the current conditions</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="weather"><span></span></label></div></div><div class="s-row" data-tier="2"><div class="s-l"><div class="s-lab">World clock</div><div class="s-sub">Time in up to 4 places around the world</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="world"><span></span></label></div></div><div class="s-row" data-tier="2"><div class="s-l"><div class="s-lab">World clock places</div><div class="s-sub">Comma-separated IANA zones, e.g. Europe/Paris, Asia/Dubai · Founders: up to 8 · up to 8 on Founders</div></div><div class="s-c"><input type="text" class="s-input wide" data-s="zones" placeholder="America/New_York, Europe/London"></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Stopwatch</div><div class="s-sub">With lap times</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="stopwatch"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Widget layout</div><div class="s-sub">Drag any widget to move it anywhere. Double-click a widget’s title to send it back.</div></div><div class="s-c"><button type="button" class="s-btn" onclick="resetWidgetLayout()">Reset layout</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Text sizes</div><div class="s-sub">Right-click any widget, or the clock, to change its title and text size separately.</div></div><div class="s-c"><button type="button" class="s-btn" onclick="resetTextSizes()">Reset text sizes</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Habits</div><div class="s-sub">Daily ticks with streaks</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="habits"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Breathe</div><div class="s-sub">Guided box breathing with sound</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="breathe"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Today's plan</div><div class="s-sub">Time blocks; type "Study 18:00-19:30"</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="planner"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Now (world clock hero)</div><div class="s-sub">One big city time with up to four in a row</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="worldHero"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Tide</div><div class="s-sub">Your life in days, weeks through the year</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="tide"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Your birthday</div><div class="s-sub">Used only by the Tide widget, on this device</div></div><div class="s-c"><input type="date" class="s-input" id="tideBirth" onchange="setBirthday(this.value)"></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Almanac</div><div class="s-sub">Day of year, week, days left</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="almanac"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Pomodoro auto-cycle</div><div class="s-sub">Auto-start a break when the focus timer ends</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="pomoAuto"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Long break (minutes)</div><div class="s-sub">Used every few focus rounds</div></div><div class="s-c"><input type="number" class="s-input" min="5" max="45" value="15" data-s="pomoLong"></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Calendar week starts on</div></div><div class="s-c"><select class="s-select" data-s="weekStart"><option value="1">Monday</option><option value="0">Sunday</option></select></div></div></div></section><section class="s-pane" id="pane-workspaces"><div class="s-head"><div class="s-tile big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="16" rx="1.5"/><rect x="12" y="4" width="9" height="16" rx="2"/></svg></div><h2>Workspaces</h2></div><div class="s-cap">Add a workspace</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Name</div><div class="s-sub">Each workspace has its own apps, widgets, notes, to-dos and wallpaper</div></div><div class="s-c"><input type="text" class="s-input wide" id="wsNewName" placeholder="e.g. Study, Gaming" maxlength="24" onkeydown="if(event.key==='Enter') createWorkspaceFromSettings()"><button type="button" class="s-btn primary" onclick="createWorkspaceFromSettings()">Add</button></div></div></div><div class="s-cap">Workspaces dock</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Auto-hide workspaces rail</div><div class="s-sub">Slides away; move your mouse to the left edge to bring it back</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="wsAutoHide"><span></span></label></div></div></div><div class="s-cap">Your workspaces <span class="hint">· switch, set startup, rename, PIN-protect or delete</span></div><div class="s-card" id="wsSettingsList"></div></section><section class="s-pane" id="pane-system"><div class="s-head"><div class="s-tile big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div><h2>System</h2></div><div class="s-cap">Backup</div><div class="s-card"><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Export settings</div><div class="s-sub">Downloads a .zip with your background, fonts, text, diary, dock, and settings</div></div><div class="s-c"><button type="button" class="s-btn" onclick="exportSettings('dock')">Dock only</button><button type="button" class="s-btn" onclick="exportSettings('one')">This workspace</button><button type="button" class="s-btn primary" onclick="exportSettings('all')">Download all (.zip)</button></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Import settings</div></div><div class="s-c"><button type="button" class="s-btn" onclick="document.getElementById('importFile').click()">Choose file…</button><input type="file" id="importFile" accept=".zip,application/zip,application/json,.json" hidden onchange="importSettings(this.files[0])"></div></div></div><div class="s-cap">Widget layouts</div><div class="s-card" id="layoutSlots"></div><div class="s-cap">About</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Edition</div></div><div class="s-c"><span class="edition-pill big" id="editionPill2"></span></div></div><div class="s-row" id="founderNoRow" style="display:none"><div class="s-l"><div class="s-lab">Founder number</div><div class="s-sub">Shown on your Founders badge</div></div><div class="s-c"><input type="text" class="s-input mono" data-s="founderNo" placeholder="0001" maxlength="5"></div></div><div class="s-row"><div class="s-l"><div class="s-lab">SparkOS</div><div class="s-sub">Made by Viwin Jayaramanrani</div></div><div class="s-c"><span class="s-val static" id="aboutVer">Version 13.2</span></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Apps in dock</div></div><div class="s-c"><span class="s-val static" id="aboutApps">0</span></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Replay “Sparked”</div><div class="s-sub">Preview the full-screen update animation and banner anytime</div></div><div class="s-c"><button type="button" class="s-btn" onclick="replaySparked()">Replay</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Update log</div><div class="s-sub">See what changed in recent SparkOS builds</div></div><div class="s-c"><button type="button" class="s-btn" id="updLogBtn" onclick="toggleUpdateLog()">View log</button></div></div><div class="upd-log" id="updLogBody"></div></div><div class="s-cap">Lock &amp; privacy</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Require unlock</div><div class="s-sub">Show a PIN lock when SparkOS opens (and when you lock it)</div></div><div class="s-c"><label class="sw"><input type="checkbox" id="lockEnabled" onchange="toggleLockEnabled(this.checked)"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Auto-lock after inactivity</div><div class="s-sub">Lock SparkOS automatically when idle (requires PIN)</div></div><div class="s-c"><select class="s-select" data-s="autoLockMins"><option value="0">Off</option><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Set / change PIN</div><div class="s-sub">4 digits · stored only on this device as a hash</div></div><div class="s-c"><button type="button" class="s-btn primary" onclick="promptSetPin()">Set PIN…</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Touch ID / Face ID (Default)</div><div class="s-sub">Prompts Touch ID / Face ID automatically first when unlocking SparkOS or protected workspaces</div></div><div class="s-c"><button type="button" class="s-btn" id="bioSetupBtn" onclick="setupBiometric()">Set up…</button><button type="button" class="s-btn danger" id="bioClearBtn" style="display:none" onclick="clearBiometric()">Remove</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Lock now</div></div><div class="s-c"><button type="button" class="s-btn" onclick="lockSparkOS()">Lock SparkOS</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Quick Hide (⌘⇧H)</div><div class="s-sub">Instantly switch to an unlocked workspace or hide widgets; press again to restore</div></div><div class="s-c"><button type="button" class="s-btn" onclick="toggleQuickHide()">Quick Hide</button></div></div></div><div class="s-cap">Danger zone</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Reset everything</div><div class="s-sub">Erases all apps and settings</div></div><div class="s-c"><button type="button" class="s-btn danger" onclick="resetSystemData()">Reset SparkOS…</button></div></div></div></section></main>
+</section><section class="s-pane" id="pane-widgets"><div class="s-head"><div class="s-tile big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg></div><h2>Widgets</h2></div><div class="s-cap">On the desktop</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Virtual Notebook</div><div class="s-sub">Multi-page lined notebook saved per workspace</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="notebook"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Quick Notes</div><div class="s-sub">A sticky note that saves as you type</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="notes"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Focus Timer</div><div class="s-sub">Pomodoro-style countdown with a chime</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="timer"><span></span></label></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">To-do list</div><div class="s-sub">Tick tasks off; saved on this device</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="todo"><span></span></label></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Quote of the day</div><div class="s-sub">A little nudge to start the day</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="quote"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Calendar</div><div class="s-sub">Month view with today highlighted</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="calendar"><span></span></label></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Weather</div><div class="s-sub">Search a city for the current conditions</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="weather"><span></span></label></div></div><div class="s-row" data-tier="2"><div class="s-l"><div class="s-lab">World clock</div><div class="s-sub">Time in up to 4 places around the world</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="world"><span></span></label></div></div><div class="s-row" data-tier="2"><div class="s-l"><div class="s-lab">World clock places</div><div class="s-sub">Comma-separated IANA zones, e.g. Europe/Paris, Asia/Dubai · Founders: up to 8 · up to 8 on Founders</div></div><div class="s-c"><input type="text" class="s-input wide" data-s="zones" placeholder="America/New_York, Europe/London"></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Stopwatch</div><div class="s-sub">With lap times</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="stopwatch"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Widget layout</div><div class="s-sub">Drag any widget to move it anywhere. Double-click a widget’s title to send it back.</div></div><div class="s-c"><button type="button" class="s-btn" onclick="resetWidgetLayout()">Reset layout</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Text sizes</div><div class="s-sub">Right-click any widget, or the clock, to change its title and text size separately.</div></div><div class="s-c"><button type="button" class="s-btn" onclick="resetTextSizes()">Reset text sizes</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">YouTube player</div><div class="s-sub">Paste a link and watch inside SparkOS</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="youtube"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Habits</div><div class="s-sub">Daily ticks with streaks</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="habits"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Breathe</div><div class="s-sub">Guided box breathing with sound</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="breathe"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Today's plan</div><div class="s-sub">Time blocks; type "Study 18:00-19:30"</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="planner"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Now (world clock hero)</div><div class="s-sub">One big city time with up to four in a row</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="worldHero"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Tide</div><div class="s-sub">Your life in days, weeks through the year</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="tide"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Your birthday</div><div class="s-sub">Used only by the Tide widget, on this device</div></div><div class="s-c"><input type="date" class="s-input" id="tideBirth" onchange="setBirthday(this.value)"></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Almanac</div><div class="s-sub">Day of year, week, days left</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="almanac"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Pomodoro auto-cycle</div><div class="s-sub">Auto-start a break when the focus timer ends</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="pomoAuto"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Long break (minutes)</div><div class="s-sub">Used every few focus rounds</div></div><div class="s-c"><input type="number" class="s-input" min="5" max="45" value="15" data-s="pomoLong"></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Calendar week starts on</div></div><div class="s-c"><select class="s-select" data-s="weekStart"><option value="1">Monday</option><option value="0">Sunday</option></select></div></div></div></section><section class="s-pane" id="pane-workspaces"><div class="s-head"><div class="s-tile big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="16" rx="1.5"/><rect x="12" y="4" width="9" height="16" rx="2"/></svg></div><h2>Workspaces</h2></div><div class="s-cap">Add a workspace</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Name</div><div class="s-sub">Each workspace has its own apps, widgets, notes, to-dos and wallpaper</div></div><div class="s-c"><input type="text" class="s-input wide" id="wsNewName" placeholder="e.g. Study, Gaming" maxlength="24" onkeydown="if(event.key==='Enter') createWorkspaceFromSettings()"><button type="button" class="s-btn primary" onclick="createWorkspaceFromSettings()">Add</button></div></div></div><div class="s-cap">Workspaces dock</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Auto-hide workspaces rail</div><div class="s-sub">Slides away; move your mouse to the left edge to bring it back</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="wsAutoHide"><span></span></label></div></div></div><div class="s-cap">Your workspaces <span class="hint">· switch, set startup, rename, PIN-protect or delete</span></div><div class="s-card" id="wsSettingsList"></div></section><section class="s-pane" id="pane-system"><div class="s-head"><div class="s-tile big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div><h2>System</h2></div><div class="s-cap">Backup</div><div class="s-card"><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Export settings</div><div class="s-sub">Downloads a .zip with your background, fonts, text, diary, dock, and settings</div></div><div class="s-c"><button type="button" class="s-btn" onclick="exportSettings('dock')">Dock only</button><button type="button" class="s-btn" onclick="exportSettings('one')">This workspace</button><button type="button" class="s-btn primary" onclick="exportSettings('all')">Download all (.zip)</button></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Import settings</div></div><div class="s-c"><button type="button" class="s-btn" onclick="document.getElementById('importFile').click()">Choose file…</button><input type="file" id="importFile" accept=".zip,application/zip,application/json,.json" hidden onchange="importSettings(this.files[0])"></div></div></div><div class="s-cap">Widget layouts</div><div class="s-card" id="layoutSlots"></div><div class="s-cap">About</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Edition</div></div><div class="s-c"><span class="edition-pill big" id="editionPill2"></span></div></div><div class="s-row" id="founderNoRow" style="display:none"><div class="s-l"><div class="s-lab">Founder number</div><div class="s-sub">Shown on your Founders badge</div></div><div class="s-c"><input type="text" class="s-input mono" data-s="founderNo" placeholder="0001" maxlength="5"></div></div><div class="s-row"><div class="s-l"><div class="s-lab">SparkOS</div><div class="s-sub">Made by Viwin Jayaramanrani</div></div><div class="s-c"><span class="s-val static" id="aboutVer">Version 13.3</span></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Apps in dock</div></div><div class="s-c"><span class="s-val static" id="aboutApps">0</span></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Replay “Sparked”</div><div class="s-sub">Preview the full-screen update animation and banner anytime</div></div><div class="s-c"><button type="button" class="s-btn" onclick="replaySparked()">Replay</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Update log</div><div class="s-sub">See what changed in recent SparkOS builds</div></div><div class="s-c"><button type="button" class="s-btn" id="updLogBtn" onclick="toggleUpdateLog()">View log</button></div></div><div class="upd-log" id="updLogBody"></div></div><div class="s-cap">Lock &amp; privacy</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Require unlock</div><div class="s-sub">Show a PIN lock when SparkOS opens (and when you lock it)</div></div><div class="s-c"><label class="sw"><input type="checkbox" id="lockEnabled" onchange="toggleLockEnabled(this.checked)"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Auto-lock after inactivity</div><div class="s-sub">Lock SparkOS automatically when idle (requires PIN)</div></div><div class="s-c"><select class="s-select" data-s="autoLockMins"><option value="0">Off</option><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Set / change PIN</div><div class="s-sub">4 digits · stored only on this device as a hash</div></div><div class="s-c"><button type="button" class="s-btn primary" onclick="promptSetPin()">Set PIN…</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Touch ID / Face ID (Default)</div><div class="s-sub">Prompts Touch ID / Face ID automatically first when unlocking SparkOS or protected workspaces</div></div><div class="s-c"><button type="button" class="s-btn" id="bioSetupBtn" onclick="setupBiometric()">Set up…</button><button type="button" class="s-btn danger" id="bioClearBtn" style="display:none" onclick="clearBiometric()">Remove</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Lock now</div></div><div class="s-c"><button type="button" class="s-btn" onclick="lockSparkOS()">Lock SparkOS</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Quick Hide (⌘⇧H)</div><div class="s-sub">Instantly switch to an unlocked workspace or hide widgets; press again to restore</div></div><div class="s-c"><button type="button" class="s-btn" onclick="toggleQuickHide()">Quick Hide</button></div></div></div><div class="s-cap">Danger zone</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Reset everything</div><div class="s-sub">Erases all apps and settings</div></div><div class="s-c"><button type="button" class="s-btn danger" onclick="resetSystemData()">Reset SparkOS…</button></div></div></div></section></main>
         </div>
     </div>
     <script>
@@ -1365,6 +1393,7 @@
         initLockPad();
         syncLockUI();
         if (typeof init67 === 'function') init67();
+        if (typeof initYt === 'function') initYt();
         window._sparkBootDone = true;
 
     });
@@ -1996,7 +2025,7 @@ function reloadVisualIcons() {
         effect: 'none', effectAmount: 60, bootAnim: 'fade', wsAnim: 'fade', confetti: false, bounce: true, sounds: false,
         notes: false, notebook: false, timer: false, accentGlow: true, iconStyle: 'default', autoFocus: true, stopwatch: false, world: false, zones: 'America/New_York, Europe/London, Asia/Tokyo', customEngine: '', founderNo: '',
         todo: false, quote: false, calendar: false, weather: false, weekStart: '1', focusMode: false,
-        habits: false, breathe: false, planner: false, worldHero: false, tide: false, almanac: false, pomoAuto: false, pomoLong: 15
+        youtube: false, habits: false, breathe: false, planner: false, worldHero: false, tide: false, almanac: false, pomoAuto: false, pomoLong: 15
     };
     let settings = Object.assign({}, DEFAULTS);
     const ENGINES = {
@@ -3077,7 +3106,7 @@ function reloadVisualIcons() {
     /* ===================== More widgets ===================== */
     const $ = id => document.getElementById(id);
     function applyWidgets() {
-        const map = { notes: 'notesWidget', notebook: 'notebookWidget', todo: 'todoWidget', quote: 'quoteWidget', timer: 'timerWidget', weather: 'weatherWidget', calendar: 'calendarWidget', world: 'worldWidget', stopwatch: 'stopwatchWidget', habits: 'habitWidget', breathe: 'breatheWidget', planner: 'plannerWidget', worldHero: 'worldHeroWidget', tide: 'tideWidget', almanac: 'almanacWidget' };
+        const map = { notes: 'notesWidget', notebook: 'notebookWidget', todo: 'todoWidget', quote: 'quoteWidget', timer: 'timerWidget', weather: 'weatherWidget', calendar: 'calendarWidget', world: 'worldWidget', stopwatch: 'stopwatchWidget', youtube: 'ytWidget', habits: 'habitWidget', breathe: 'breatheWidget', planner: 'plannerWidget', worldHero: 'worldHeroWidget', tide: 'tideWidget', almanac: 'almanacWidget' };
         for (const [k, id] of Object.entries(map)) { const el = $(id); if (el) el.style.display = (settings[k] && allowWidget(k)) ? 'flex' : 'none'; }
         if (settings.notebook) renderNotebook();
         if (settings.todo) renderTodos();
@@ -3589,7 +3618,7 @@ function reloadVisualIcons() {
             b.textContent = EDITION === 'standard' ? '' : (IS_FOUNDER ? 'Founders Edition' : (IS_XMAS ? 'Christmas 2026' : 'Beta'));
             b.className = 'boot-edition ' + (IS_XMAS ? 'christmas' : cls);
         }
-        const v = document.getElementById('aboutVer'); if (v) v.textContent = 'Version 13.2' + (EDITION === 'standard' ? '' : ' · ' + EDITION_LABEL);
+        const v = document.getElementById('aboutVer'); if (v) v.textContent = 'Version 13.3' + (EDITION === 'standard' ? '' : ' · ' + EDITION_LABEL);
         updateEditionTag();
         if (!document.getElementById('editionCard')) {
             const head = document.getElementById('pane-system').querySelector('.s-head');
@@ -3984,7 +4013,7 @@ function reloadVisualIcons() {
 
     /* ---------- command palette (Founders) ---------- */
     let palIdx = 0, palItems = [];
-    const WIDGET_NAMES = { notes: 'Quick Notes', notebook: 'Virtual Notebook', todo: 'To-do list', quote: 'Quote of the day', timer: 'Focus Timer', weather: 'Weather', calendar: 'Calendar', world: 'World Clock', stopwatch: 'Stopwatch', habits: 'Habits', breathe: 'Breathe', planner: "Today's plan", worldHero: 'Now (world clock)', tide: 'Tide', almanac: 'Almanac' };
+    const WIDGET_NAMES = { notes: 'Quick Notes', notebook: 'Virtual Notebook', todo: 'To-do list', quote: 'Quote of the day', timer: 'Focus Timer', weather: 'Weather', calendar: 'Calendar', world: 'World Clock', stopwatch: 'Stopwatch', youtube: 'YouTube player', habits: 'Habits', breathe: 'Breathe', planner: "Today's plan", worldHero: 'Now (world clock)', tide: 'Tide', almanac: 'Almanac' };
     const PANE_NAMES = { appearance: 'Appearance', wallpaper: 'Wallpaper', home: 'Home Screen', dock: 'Dock', apps: 'Apps', search: 'Search', shortcuts: 'Shortcuts', fun: 'Effects & Fun', themes: 'Themes', widgets: 'Widgets', workspaces: 'Workspaces', system: 'System' };
     const ACCENT_NAMES = [['Purple', '#7c3aed'], ['Blue', '#3b82f6'], ['Cyan', '#06b6d4'], ['Green', '#10b981'], ['Amber', '#f59e0b'], ['Orange', '#f97316'], ['Red', '#ef4444'], ['Pink', '#ec4899']];
     function buildPaletteItems() {
@@ -4191,7 +4220,7 @@ function reloadVisualIcons() {
     
     /* ===================== Move widgets anywhere ===================== */
     const WPOS_KEY = 'viwinos_wpos';
-    const HOME_ORDER = { wLeft: ['notesWidget', 'notebookWidget', 'todoWidget', 'quoteWidget', 'habitWidget', 'tideWidget', 'almanacWidget'], wRight: ['timerWidget', 'worldWidget', 'stopwatchWidget', 'weatherWidget', 'calendarWidget', 'plannerWidget', 'worldHeroWidget', 'breatheWidget'] };
+    const HOME_ORDER = { wLeft: ['notesWidget', 'notebookWidget', 'todoWidget', 'quoteWidget', 'habitWidget', 'tideWidget', 'almanacWidget'], wRight: ['timerWidget', 'worldWidget', 'stopwatchWidget', 'weatherWidget', 'calendarWidget', 'ytWidget', 'plannerWidget', 'worldHeroWidget', 'breatheWidget'] };
     let wpos = {}, zTop = 810;
     function saveWpos() { try { localStorage.setItem(WPOS_KEY, JSON.stringify(wpos)); } catch (e) {} }
     function placeFree(el, p) {
@@ -5159,7 +5188,7 @@ function reloadVisualIcons() {
         }
         syncLockUI();
     }
-    const SPARKOS_VERSION = '13.2';
+    const SPARKOS_VERSION = '13.3';
     const LAST_VER_KEY = 'viwinos_last_version';
     let pendingUpdateCheck = false;
     let updTimer = null;
@@ -5235,11 +5264,11 @@ function reloadVisualIcons() {
         });
     }
         const UPD_LOG = [
-        { ver: '13.2', latest: true, items: [
-            'New widget pack: Habits with daily streaks, Breathe (box / 4-7-8 / calm with sound), Today\'s plan (type "Study 18:00-19:30"), Now world-clock hero, Tide (your days alive) and Almanac (day, week, days left).',
-            'Pomodoro auto-cycle, three saved widget layouts (A/B/C), Hide-all and Focus-one widget shortcuts (⌘⇧W / ⌘⇧F), a "?" shortcuts page, and widget on/off commands in the palette.',
-            'Widgets show up in the command palette, dock back into their home column correctly, and Focus-one shows the chosen widget above the hidden ones.',
-            'Includes Live Wallpapers (GIF, MP4 & any video) with an audio prompt + on/off switch, Light Mode, Home Screen text colour, Theme save/export/import, per-workspace looks, App Launch Splash, auto-lock, the Countdown pill and Replay "Sparked".'
+        { ver: '13.3', latest: true, items: [
+            'YouTube player fix: embedded playback now uses youtube-nocookie with a proper referrer policy, and a new Open button plays the video in your browser when SparkOS is opened as a local file (where YouTube blocks embedding).'
+        ]},
+        { ver: '13.2', items: [
+            'Added a YouTube player widget: paste any link or video ID, play / pause, skip 10 seconds, change volume, and a recent list of what you watched.'
         ]},
         { ver: '13', items: [
             'Added Live Wallpapers (GIF, MP4 & any video) with an audio prompt + on/off switch, plus Light Mode and Home Screen text colour customization.',
@@ -5493,7 +5522,7 @@ function reloadVisualIcons() {
     }
 
     /* ---------- hidden widgets ---------- */
-    const WIDGET_SETTING = { notesWidget: 'notes', notebookWidget: 'notebook', todoWidget: 'todo', quoteWidget: 'quote', timerWidget: 'timer', weatherWidget: 'weather', calendarWidget: 'calendar', worldWidget: 'world', stopwatchWidget: 'stopwatch', habitWidget: 'habits', breatheWidget: 'breathe', plannerWidget: 'planner', worldHeroWidget: 'worldHero', tideWidget: 'tide', almanacWidget: 'almanac' };
+    const WIDGET_SETTING = { notesWidget: 'notes', notebookWidget: 'notebook', todoWidget: 'todo', quoteWidget: 'quote', timerWidget: 'timer', weatherWidget: 'weather', calendarWidget: 'calendar', worldWidget: 'world', stopwatchWidget: 'stopwatch', ytWidget: 'youtube', habitWidget: 'habits', breatheWidget: 'breathe', plannerWidget: 'planner', worldHeroWidget: 'worldHero', tideWidget: 'tide', almanacWidget: 'almanac' };
     function widgetOn(id) { const k = WIDGET_SETTING[id]; return !!(k && settings[k]); }
     function hiddenWidgets() {
         return Array.from(document.querySelectorAll('.widget')).filter(el => widgetOn(el.id));
@@ -5562,6 +5591,83 @@ function reloadVisualIcons() {
             if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'f') { e.preventDefault(); focusSingleWidget(); }
             if (e.key === '?' && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openSettings(); showPane('shortcuts'); }
         });
+    }
+
+
+    /* ===================== YouTube player widget ===================== */
+    const YT_HIST_KEY = 'spark67_yt_history';
+    let ytState = { id: '', playing: false, vol: 80 };
+    function ytParse(raw) {
+        const t = String(raw || '').trim();
+        if (!t) return '';
+        let m = t.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/)([A-Za-z0-9_-]{11})/);
+        if (m) return m[1];
+        if (/^[A-Za-z0-9_-]{11}$/.test(t)) return t;
+        return '';
+    }
+    function ytHist() { return j67(YT_HIST_KEY, []) || []; }
+    function ytRenderHistory() {
+        const box = document.getElementById('ytHistory'); if (!box) return;
+        const h = ytHist();
+        box.innerHTML = h.length ? h.map(v => '<div onclick="ytPlayId(\'' + esc67(v.id) + '\')" title="' + esc67(v.id) + '">▶ ' + esc67(v.title || v.id) + '</div>').join('') : '';
+    }
+    function ytPlayId(id, title) {
+        if (!id) { toast('That is not a YouTube link'); return; }
+        const f = document.getElementById('ytFrame');
+        if (f) {
+            const origin = (location.origin && location.origin !== 'null') ? '&origin=' + encodeURIComponent(location.origin) : '';
+            f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1' + origin;
+        }
+        ytState.id = id; ytState.playing = true;
+        const now = document.getElementById('ytNow');
+        if (now) now.textContent = title || ('Playing ' + id);
+        const h = ytHist().filter(x => x.id !== id);
+        h.unshift({ id, title: title || id, at: Date.now() });
+        s67(YT_HIST_KEY, h.slice(0, 8));
+        ytRenderHistory();
+        toast('Playing on YouTube');
+    }
+    function ytPlay() {
+        if (needsHomeEditPin()) { requireHomeEditPin(ytPlay); return; }
+        const inp = document.getElementById('ytInput');
+        const id = ytParse(inp && inp.value);
+        if (!id) { toast('Paste a YouTube link or an 11-character ID'); return; }
+        ytPlayId(id);
+        if (inp) inp.value = '';
+    }
+    function ytPost(fn, args) {
+        const f = document.getElementById('ytFrame');
+        if (!f || !f.contentWindow) return;
+        try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: args || [] }), '*'); } catch (e) {}
+    }
+    function ytToggle() {
+        if (!ytState.id) { ytPlay(); return; }
+        ytState.playing = !ytState.playing;
+        ytPost(ytState.playing ? 'playVideo' : 'pauseVideo');
+    }
+    function ytSeek(sec) { ytPost('seekTo', [Math.max(0, sec), true]); }
+    function ytVolume(delta) {
+        ytState.vol = Math.max(0, Math.min(100, ytState.vol + delta));
+        ytPost('setVolume', [ytState.vol]);
+        toast('Volume ' + ytState.vol + '%');
+    }
+    function ytOpenInBrowser() {
+        if (!ytState.id) { toast('Play something first'); return; }
+        window.open('https://www.youtube.com/watch?v=' + ytState.id, '_blank', 'noopener');
+    }
+    function ytCompact() {
+        const el = document.getElementById('ytWidget');
+        if (el && !el.classList.contains('free')) el.style.width = '';
+    }
+    function ytClear() {
+        const f = document.getElementById('ytFrame'); if (f) f.src = 'about:blank';
+        ytState.id = ''; ytState.playing = false;
+        const now = document.getElementById('ytNow'); if (now) now.textContent = 'Paste a YouTube link or ID';
+    }
+    function initYt() {
+        ytRenderHistory();
+        const hint = document.getElementById('ytHint');
+        if (hint && location.protocol === 'file:') hint.textContent = 'Opened as a local file, YouTube blocks embedded playback — use Open to watch it in your browser.';
     }
     </script>
 </body>
