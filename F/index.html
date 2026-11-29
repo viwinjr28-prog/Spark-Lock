@@ -458,7 +458,6 @@
         .todo-item .x { opacity: 0; cursor: var(--cur-link, pointer); color: rgba(255,255,255,0.7); padding: 0 4px; }
         .todo-item:hover .x { opacity: 1; }
 
-
         .todo-foot { display: flex; justify-content: space-between; font-size: calc(11px * var(--fs, 1)); color: rgba(255,255,255,0.5); }
         .todo-foot button, .wx-link { background: none; border: none; color: rgba(255,255,255,0.6); cursor: var(--cur-link, pointer); font-size: calc(11px * var(--fs, 1)); padding: 0; text-decoration: underline; }
         .q-text { font-size: calc(14px * var(--fs, 1)); line-height: 1.45; font-weight: 500; }
@@ -940,7 +939,7 @@
         .bang-url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgba(255,255,255,0.65); }
     
 
-        /* ===== v13–v13.4 Restored Styles (Live Wallpaper, Light Mode, App Splash, Now Player) ===== */
+        /* ===== v13–v13.4 Styles (Live Wallpaper, Light Mode, App Splash, Video Widget) ===== */
         #liveWallVideo { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; pointer-events: none; display: none; }
         html.custom-home-text .center-clock,
         html.custom-home-text .greeting,
@@ -964,187 +963,42 @@
         .app-splash-icon { width: 76px; height: 76px; border-radius: 20px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
         .app-splash-icon img { width: 100%; height: 100%; object-fit: cover; }
         .app-splash-name { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -0.2px; }
-
-        /* ===== Now Playing — Clean Liquid Glass + Fluid Animation (No Rainbow) ===== */
-        @keyframes nowWave { 0%, 100% { transform: scaleY(0.32); } 50% { transform: scaleY(1); } }
-        @keyframes nowGlassPulse {
-            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.28), 0 6px 18px rgba(0,0,0,0.22); }
-            50% { transform: scale(1.045); box-shadow: 0 0 18px 2px rgba(var(--accent-rgb), 0.36), 0 8px 22px rgba(0,0,0,0.28); }
+        .yt-stage {
+            position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden;
+            background: rgba(0, 0, 0, 0.34); border: 1px solid rgba(255, 255, 255, 0.10);
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
         }
-        @keyframes nowRingSweep {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        @keyframes siriPopIn {
-            0% { transform: scale(0.76) translateY(14px); opacity: 0; filter: blur(10px); }
-            65% { transform: scale(1.03) translateY(-2px); opacity: 1; filter: blur(0); }
-            100% { transform: scale(1) translateY(0); opacity: 1; filter: blur(0); }
-        }
-        #ytWidget {
-            position: relative;
-            --mx: 50%; --my: 0%;
-            border-radius: 26px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background-color: rgba(255, 255, 255, 0.06);
-            background-image: linear-gradient(160deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.04) 45%, rgba(255,255,255,0.12) 100%);
-            backdrop-filter: blur(12px) saturate(200%) brightness(1.14);
-            -webkit-backdrop-filter: blur(12px) saturate(200%) brightness(1.14);
-            box-shadow:
-                0 20px 52px rgba(0, 0, 0, 0.34),
-                0 2px 6px rgba(0, 0, 0, 0.16),
-                inset 0 1px 0 rgba(255, 255, 255, 0.62),
-                inset 0 -1px 0 rgba(255, 255, 255, 0.14),
-                inset 0 0 24px rgba(255, 255, 255, 0.10),
-                inset 0 -14px 24px -12px rgba(255, 255, 255, 0.18);
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
-        }
-        html.lg-refract #ytWidget {
-            backdrop-filter: blur(5px) url(#lg-refract) saturate(200%) brightness(1.14);
-        }
-        #ytWidget::before {
-            content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.3px; pointer-events: none;
-            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.10) 30%, rgba(255,255,255,0.02) 62%, rgba(255,255,255,0.68) 100%);
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor; mask-composite: exclude;
-            opacity: 0.9;
-        }
-        #ytWidget::after {
-            content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-            background: radial-gradient(240px circle at var(--mx) var(--my), rgba(255,255,255,0.32), rgba(255,255,255,0.08) 42%, transparent 72%);
-            opacity: 0; transition: opacity 0.3s ease; mix-blend-mode: soft-light;
-        }
-        #ytWidget:hover::after { opacity: 1; }
-        #ytWidget.now-playing {
-            box-shadow:
-                0 22px 58px rgba(0,0,0,0.38),
-                0 0 30px rgba(var(--accent-rgb), 0.32),
-                inset 0 1px 0 rgba(255,255,255,0.65),
-                inset 0 0 24px rgba(255,255,255,0.12);
-        }
-        .now-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-        .now-wave { display: flex; align-items: center; gap: 3px; height: 14px; }
-        .now-wave i {
-            display: block; width: 3px; height: 100%; border-radius: 99px; transform: scaleY(0.32);
-            background: linear-gradient(180deg, rgba(255,255,255,0.95), var(--accent)); opacity: 0.65; transition: opacity 0.2s;
-        }
-        #ytWidget.now-playing .now-wave i { opacity: 1; animation: nowWave 0.9s ease-in-out infinite; }
-        #ytWidget.now-playing .now-wave i:nth-child(2) { animation-delay: 0.15s; }
-        #ytWidget.now-playing .now-wave i:nth-child(3) { animation-delay: 0.32s; }
-        #ytWidget.now-playing .now-wave i:nth-child(4) { animation-delay: 0.12s; }
-        #ytWidget.now-playing .now-wave i:nth-child(5) { animation-delay: 0.26s; }
-        .now-track { display: flex; align-items: center; gap: 11px; padding: 2px 0; }
-        .now-art {
-            position: relative; width: 46px; height: 46px; border-radius: 14px; flex: none;
-            background: linear-gradient(145deg, rgba(255,255,255,0.32), rgba(var(--accent-rgb), 0.65));
-            border: 1px solid rgba(255,255,255,0.34);
-            display: flex; align-items: center; justify-content: center; color: #fff;
-            box-shadow: 0 10px 24px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.55);
-        }
-        .now-art svg { width: 20px; height: 20px; }
-        .now-meta { flex: 1; min-width: 0; }
-        .now-title { font-size: calc(13.5px * var(--fs, 1)); font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.2px; }
-        .now-sub { font-size: calc(11px * var(--fs, 1)); color: rgba(255,255,255,0.66); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-        .now-prog { position: relative; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.14); cursor: pointer; overflow: visible; margin: 2px 0; }
-        .now-prog-fill {
-            position: relative; height: 100%; width: 0%; border-radius: 99px;
-            background: linear-gradient(90deg, rgba(255,255,255,0.9), var(--accent));
-            transition: width 0.2s linear;
-        }
-        .now-prog-fill::after {
-            content: ''; position: absolute; right: -4px; top: 50%; transform: translateY(-50%);
-            width: 9px; height: 9px; border-radius: 50%; background: #fff;
-            box-shadow: 0 0 10px rgba(255,255,255,0.95), 0 0 14px rgba(var(--accent-rgb), 0.75);
-            opacity: 0; transition: opacity 0.18s;
-        }
-        .now-prog:hover .now-prog-fill::after, #ytWidget.now-playing .now-prog-fill::after { opacity: 1; }
-        .now-controls { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 2px 0; }
-        .now-btn {
-            width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.18);
+        .yt-stage video, .yt-stage iframe { width: 100%; height: 100%; border: 0; display: none; object-fit: cover; }
+        .yt-now { font-size: calc(12px * var(--fs, 1)); font-weight: 600; color: rgba(255,255,255,0.9); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 2px 4px; }
+        .yt-hint { font-size: 10px; color: rgba(255,255,255,0.55); text-align: center; line-height: 1.35; }
+        .yt-hint:empty { display: none; }
+        .yt-controls { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 2px 0; }
+        .yt-btn {
+            width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16);
             background: rgba(255,255,255,0.10); color: #fff; display: flex; align-items: center; justify-content: center;
-            cursor: var(--cur-link, pointer); transition: transform 0.22s cubic-bezier(0.22,1,0.36,1), background 0.18s ease, box-shadow 0.2s;
+            cursor: var(--cur-link, pointer); transition: transform 0.16s ease, background 0.16s ease;
         }
-        .now-btn:hover { background: rgba(255,255,255,0.22); transform: scale(1.1); }
-        .now-btn:active { transform: scale(0.92); }
-        .now-btn svg { width: 15px; height: 15px; fill: currentColor; }
-        .now-btn.now-main {
-            position: relative; width: 44px; height: 44px;
-            background: rgba(255,255,255,0.20); border-color: rgba(255,255,255,0.36);
-            box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+        .yt-btn:hover { background: rgba(255,255,255,0.22); transform: scale(1.08); }
+        .yt-btn:active { transform: scale(0.94); }
+        .yt-btn svg { width: 15px; height: 15px; fill: currentColor; }
+        .yt-btn.yt-main { width: 42px; height: 42px; background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.32); }
+        .yt-btn.yt-main .ic-play { display: none; }
+        .yt-btn.yt-main.paused .ic-pause { display: none; }
+        .yt-btn.yt-main.paused .ic-play { display: block; }
+        .yt-src { display: flex; gap: 6px; }
+        .yt-src input {
+            flex: 1; min-width: 0; background: rgba(0,0,0,0.24); border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 10px; padding: 6px 9px; color: #fff; font-size: 11.5px; outline: none;
         }
-        #ytWidget.now-playing .now-btn.now-main { box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.55); }
-        .now-btn.now-main .ic-play { display: block; }
-        .now-btn.now-main .ic-pause { display: none; }
-        #ytWidget.now-playing .now-btn.now-main .ic-play { display: none; }
-        #ytWidget.now-playing .now-btn.now-main .ic-pause { display: block; }
-        .now-foot { display: flex; align-items: center; gap: 8px; }
-        .now-vol { flex: 1; min-width: 0; accent-color: var(--accent); height: 4px; cursor: pointer; }
-        .now-pick {
-            border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.10); color: #fff;
-            border-radius: 99px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: var(--cur-link, pointer);
-            transition: background 0.18s, transform 0.18s;
+        .yt-src input:focus { border-color: rgba(var(--accent-rgb), 0.8); }
+        .yt-history { display: flex; flex-direction: column; gap: 3px; max-height: 82px; overflow-y: auto; }
+        .yt-history div {
+            font-size: 11px; color: rgba(255,255,255,0.72); padding: 4px 7px; border-radius: 7px;
+            background: rgba(255,255,255,0.06); cursor: var(--cur-link, pointer);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
-        .now-pick:hover { background: rgba(255,255,255,0.22); transform: scale(1.04); }
-        html.light-mode #ytWidget { background-color: rgba(255,255,255,0.52); color: #0f172a; }
-        html.light-mode .now-title { color: #0f172a; }
-        html.light-mode .now-sub { color: rgba(15,23,42,0.62); }
-        html.light-mode .now-btn, html.light-mode .now-pick { color: #0f172a; background: rgba(15,23,42,0.08); border-color: rgba(15,23,42,0.14); }
+        .yt-history div:hover { background: rgba(255,255,255,0.14); color: #fff; }
 
-        /* Workspace Rail Now Playing Button + Liquid Glass Animation (No Rainbow) */
-        .ws-now-sep { width: 22px; height: 1px; background: rgba(255,255,255,0.16); margin: 6px auto; border-radius: 99px; }
-        .ws-now-btn {
-            position: relative; width: 38px; height: 38px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.28);
-            background: linear-gradient(155deg, rgba(255,255,255,0.28), rgba(255,255,255,0.06));
-            color: #fff; display: flex; align-items: center; justify-content: center;
-            cursor: grab; transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), background 0.2s, box-shadow 0.25s;
-            touch-action: none; margin: 2px auto 0; padding: 0; overflow: visible;
-            animation: nowGlassPulse 3.2s ease-in-out infinite;
-        }
-        .ws-now-btn:hover { transform: scale(1.12); background: linear-gradient(155deg, rgba(255,255,255,0.38), rgba(var(--accent-rgb), 0.25)); box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.5); animation: none; }
-        .ws-now-btn:active { cursor: grabbing; transform: scale(0.92); animation: none; }
-        .ws-now-btn svg { width: 15px; height: 15px; position: relative; z-index: 2; }
-        .ws-now-ring {
-            position: absolute; inset: -2.5px; border-radius: 15px; padding: 1.5px; pointer-events: none; opacity: 0.85;
-            background: conic-gradient(from 0deg, rgba(255,255,255,0.92), rgba(255,255,255,0.12) 45%, rgba(var(--accent-rgb), 0.85) 75%, rgba(255,255,255,0.92));
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor; mask-composite: exclude;
-            animation: nowRingSweep 4s linear infinite;
-        }
-        .siri-edge-glow {
-            position: fixed; inset: 0; pointer-events: none; z-index: 9998; opacity: 0;
-            transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .siri-edge-glow.active { opacity: 1; }
-        .siri-edge-glow::before, .siri-edge-glow::after {
-            content: ''; position: absolute; inset: 0; pointer-events: none;
-            background: conic-gradient(from 0deg, rgba(255,255,255,0.75), rgba(var(--accent-rgb), 0.85), rgba(255,255,255,0.35), rgba(var(--accent-rgb), 0.9), rgba(255,255,255,0.75));
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor; mask-composite: exclude;
-        }
-        .siri-edge-glow::before { padding: 8px; filter: blur(18px); opacity: 0.72; }
-        .siri-edge-glow::after { padding: 2.5px; opacity: 0.85; }
-        .now-drag-ghost {
-            position: fixed; left: 0; top: 0; width: 224px; padding: 12px 14px; border-radius: 20px;
-            background-color: rgba(255, 255, 255, 0.08);
-            background-image: linear-gradient(160deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.05) 45%, rgba(255,255,255,0.14) 100%);
-            backdrop-filter: blur(12px) saturate(200%) brightness(1.14); -webkit-backdrop-filter: blur(12px) saturate(200%) brightness(1.14);
-            border: 1px solid rgba(255,255,255,0.24);
-            color: #fff; pointer-events: none; z-index: 9999; opacity: 0;
-            transform: translate3d(-999px, -999px, 0) scale(0.8);
-            transition: opacity 0.22s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
-            box-shadow: 0 24px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.55);
-            display: flex; align-items: center; gap: 10px;
-        }
-        .now-drag-ghost.show { opacity: 1; }
-        .now-drag-ghost .nd-dot {
-            width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
-            background: linear-gradient(145deg, rgba(255,255,255,0.34), rgba(var(--accent-rgb), 0.75));
-            border: 1px solid rgba(255,255,255,0.35);
-            display: flex; align-items: center; justify-content: center; box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.4);
-        }
-        .now-drag-ghost .nd-txt { display: flex; flex-direction: column; min-width: 0; }
-        .now-drag-ghost .nd-txt b { font-size: 13px; font-weight: 700; letter-spacing: -0.2px; }
-        .now-drag-ghost .nd-txt span { font-size: 11px; opacity: 0.72; }
-        #ytWidget.siri-pop-in { animation: siriPopIn 0.44s cubic-bezier(0.22, 1, 0.36, 1); }
     </style>
 </head>
 <body>
@@ -1234,17 +1088,7 @@
 
     <aside class="ws-rail" id="wsRail" aria-label="Workspaces">
         <div class="ws-list" id="wsList"></div>
-        <div class="ws-now-sep" aria-hidden="true"></div>
-        <button type="button" class="ws-now-btn" id="wsNowBtn" title="Drag out onto desktop for Now Player (or click)" aria-label="Drag out for Now Player">
-            <span class="ws-now-ring" aria-hidden="true"></span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        </button>
     </aside>
-    <div class="siri-edge-glow" id="siriEdgeGlow" aria-hidden="true"></div>
-    <div class="now-drag-ghost" id="nowDragGhost" aria-hidden="true">
-        <div class="nd-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
-        <div class="nd-txt"><b>Now Playing</b><span>Drop anywhere to open</span></div>
-    </div>
     <div class="ws-hot" id="wsHot" aria-hidden="true"></div>
     <div class="ws-peek-card" id="wsPeekCard" aria-hidden="true"><b id="wsPeekName"></b><span id="wsPeekMeta"></span></div>
     <div class="ws-fade" id="wsFade" aria-hidden="true"></div>
@@ -1252,7 +1096,7 @@
     <div class="sparked-screen" id="sparkedScreen" aria-hidden="true">
         <svg class="sparked-star" viewBox="0 0 64 64"><path d="M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z" fill="#fff"/></svg>
         <div class="sparked-title">Sparked</div>
-        <div class="sparked-ver" id="sparkedVer">Version 13.4</div>
+        <div class="sparked-ver" id="sparkedVer">Version 13.5</div>
     </div>
     <div class="upd-card" id="updCard" role="status" aria-live="polite">
         <div class="upd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></div>
@@ -1377,39 +1221,27 @@
             <div id="wxBody"></div>
         </div>
 <div class="widget" id="ytWidget">
-            <div class="now-head">
-                <div class="w-title" style="margin:0">Now Playing</div>
-                <div class="now-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="w-title">Video</div>
+            <div class="yt-stage">
+                <video id="vidEl" playsinline preload="metadata"></video>
+                <iframe id="ytFrame" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen frameborder="0" style="display:none"></iframe>
             </div>
-            <div class="now-track">
-                <div class="now-art" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                </div>
-                <div class="now-meta">
-                    <div class="now-title" id="nowTitle">Midnight Rain</div>
-                    <div class="now-sub" id="nowSub">SparkOS Ambient · Ready</div>
-                </div>
-            </div>
-            <div class="now-prog" id="nowProg" onclick="nowSeek(event)" title="Seek">
-                <div class="now-prog-fill" id="nowProgFill"></div>
-            </div>
-            <div class="now-controls">
-                <button type="button" class="now-btn" onclick="nowPrev()" title="Previous" aria-label="Previous track">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+            <div class="yt-now" id="ytNow">Drop a video or paste a link</div>
+            <div class="yt-hint" id="ytHint"></div>
+            <div class="yt-controls">
+                <button type="button" class="yt-btn" id="ytPrev" onclick="ytPrev()" title="Back 10 seconds" aria-label="Back 10 seconds">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 6.5v11L3.5 12zM20.5 6.5v11L12.5 12z"/></svg>
                 </button>
-                <button type="button" class="now-btn now-main" id="nowPlayBtn" onclick="nowToggle()" title="Play / Pause" aria-label="Play or pause">
-                    <svg viewBox="0 0 24 24" class="ic-play" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
+                <button type="button" class="yt-btn yt-main" id="ytPlayBtn" onclick="ytToggle()" title="Play / pause" aria-label="Play or pause">
                     <svg viewBox="0 0 24 24" class="ic-pause" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.3"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.3"/></svg>
+                    <svg viewBox="0 0 24 24" class="ic-play" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
                 </button>
-                <button type="button" class="now-btn" onclick="nowNext()" title="Next" aria-label="Next track">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+                <button type="button" class="yt-btn" id="ytNext" onclick="ytNext()" title="Forward 10 seconds" aria-label="Forward 10 seconds">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5v11L11.5 12zM12.5 6.5v11L20.5 12z"/></svg>
                 </button>
             </div>
-            <div class="now-foot">
-                <input type="range" class="now-vol" id="nowVol" min="0" max="100" value="75" oninput="nowSetVol(this.value)" aria-label="Volume">
-                <button type="button" class="now-pick" onclick="document.getElementById('nowAudioInput').click()">Audio…</button>
-                <input type="file" id="nowAudioInput" accept="audio/*" hidden onchange="nowLoadLocal(this.files[0]); this.value=''">
-            </div>
+            <div class="yt-src"><input type="text" id="ytInput" placeholder="Paste any video link…" maxlength="400" onkeydown="if(event.key==='Enter') ytPlay()"><button type="button" class="w-add" onclick="ytPlay()" title="Load">+</button></div>
+            <div class="yt-history" id="ytHistory"></div>
         </div>
         <div class="widget" id="calendarWidget">
             <div class="cal-head"><button type="button" onclick="calNav(-1)">‹</button><span id="calTitle" title="Jump to today" onclick="calToday()"></span><button type="button" onclick="calNav(1)">›</button></div>
@@ -1481,9 +1313,9 @@
 <div class="s-row"><div class="s-l"><div class="s-lab">Workspace switch animation</div><div class="s-sub">Choose the transition when switching workspaces</div></div><div class="s-c"><select class="s-select" data-s="wsAnim" onchange="previewWsAnim()"><option value="fade">Smooth Fade</option><option value="windows">e.g. Windows Task View</option><option value="slide">Vertical Slide</option><option value="slideDown">Vertical Drop</option><option value="slideH">Horizontal Slide</option><option value="zoom">Glass Zoom</option><option value="zoomIn">Deep Dive</option><option value="flip">3D Card Flip</option><option value="flipX">3D Tilt Flip</option><option value="blur">Liquid Blur</option><option value="curtain">Accent Curtain</option><option value="bounce">Spring Pop</option></select><button type="button" class="s-btn" onclick="previewWsAnim()">Preview</button></div></div>
 <div class="s-row"><div class="anim-eg-wrap"><div class="anim-eg-win" id="wsEgWin" onclick="previewWsAnim()" title="Click to replay workspace switch example"><span class="anim-eg-badge">e.g. Workspace Window</span><div class="anim-eg-desk anim-eg-ws" id="wsEgDesk"><b id="wsEgTitle">Home</b><span id="wsEgSub">Workspace 1</span></div><span class="anim-eg-hint">Click to preview</span></div></div></div>
 </div><div class="s-row"><div class="s-l"><div class="s-lab">App launch splash</div><div class="s-sub">Show a brief frosted icon zoom before opening an app</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="launchSplash"><span></span></label></div></div><div class="s-cap">Feeling lucky?</div><div class="s-card"><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Surprise me</div><div class="s-sub">Random accent, wallpaper and effect</div></div><div class="s-c"><button type="button" class="s-btn primary" onclick="surpriseMe()">Shuffle my look</button></div></div></div></section><section class="s-pane" id="pane-themes"><div class="s-head"><div class="s-tile big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.4a4.6 4.6 0 0 0 4.6-4.6C22 6 17.5 2 12 2z"/></svg></div><h2>Themes</h2></div>
-<div id="themesBody"><div class="s-cap">Import theme</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Import .zip theme</div><div class="s-sub">Loads wallpaper, fonts, colours &amp; settings from a shared .zip</div></div><div class="s-c"><button type="button" class="s-btn primary" onclick="document.getElementById('themeZipInput').click()">Import .zip…</button><input type="file" id="themeZipInput" accept=".zip" hidden onchange="importThemeZip(this.files[0]); this.value=''"></div></div></div><div class="s-cap">How theme updates work</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Test, then Update</div><div class="s-sub">Set &amp; test your wallpaper, Home Screen title, and layout first, then click <b>Update</b> on a saved theme below to save them into it.</div></div></div></div><div class="s-cap">Save your current look</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Theme name</div><div class="s-sub">Saves accent, wallpaper, effect, icon style and shape, glass and dock</div></div><div class="s-c"><input type="text" class="s-input" id="themeName" placeholder="e.g. Night Owl" maxlength="24" onkeydown="if(event.key==='Enter') saveTheme()"><button type="button" class="s-btn primary" onclick="saveTheme()">Save</button></div></div></div>
+<div id="themesBody"><div class="s-cap">Import theme</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Import .zip theme</div><div class="s-sub">Loads wallpaper, fonts, colours &amp; settings from a shared .zip</div></div><div class="s-c"><button type="button" class="s-btn primary" onclick="document.getElementById('themeZipInput').click()">Import .zip…</button><input type="file" id="themeZipInput" accept=".zip" hidden onchange="importThemeZip(this.files[0]); this.value=''"></div></div></div><div class="s-cap">Save your current look</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Theme name</div><div class="s-sub">Saves accent, wallpaper, effect, icon style and shape, glass and dock</div></div><div class="s-c"><input type="text" class="s-input" id="themeName" placeholder="e.g. Night Owl" maxlength="24" onkeydown="if(event.key==='Enter') saveTheme()"><button type="button" class="s-btn primary" onclick="saveTheme()">Save</button></div></div></div>
 <div class="s-cap">Your themes <span class="hint">· up to 12</span></div><div class="s-card" id="themeList"></div></div>
-</section><section class="s-pane" id="pane-widgets"><div class="s-head"><div class="s-tile big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg></div><h2>Widgets</h2></div><div class="s-cap">On the desktop</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Virtual Notebook</div><div class="s-sub">Multi-page lined notebook saved per workspace</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="notebook"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Quick Notes</div><div class="s-sub">A sticky note that saves as you type</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="notes"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Focus Timer</div><div class="s-sub">Pomodoro-style countdown with a chime</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="timer"><span></span></label></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">To-do list</div><div class="s-sub">Tick tasks off; saved on this device</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="todo"><span></span></label></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Quote of the day</div><div class="s-sub">A little nudge to start the day</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="quote"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Calendar</div><div class="s-sub">Month view with today highlighted</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="calendar"><span></span></label></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Weather</div><div class="s-sub">Search a city for the current conditions</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="weather"><span></span></label></div></div><div class="s-row" data-tier="2"><div class="s-l"><div class="s-lab">World clock</div><div class="s-sub">Time in up to 4 places around the world</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="world"><span></span></label></div></div><div class="s-row" data-tier="2"><div class="s-l"><div class="s-lab">World clock places</div><div class="s-sub">Comma-separated IANA zones, e.g. Europe/Paris, Asia/Dubai · Founders: up to 8 · up to 8 on Founders</div></div><div class="s-c"><input type="text" class="s-input wide" data-s="zones" placeholder="America/New_York, Europe/London"></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Stopwatch</div><div class="s-sub">With lap times</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="stopwatch"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Widget layout</div><div class="s-sub">Drag any widget to move it anywhere. Double-click a widget’s title to send it back.</div></div><div class="s-c"><button type="button" class="s-btn" onclick="resetWidgetLayout()">Reset layout</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Text sizes</div><div class="s-sub">Right-click any widget, or the clock, to change its title and text size separately.</div></div><div class="s-c"><button type="button" class="s-btn" onclick="resetTextSizes()">Reset text sizes</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Now Playing</div><div class="s-sub">Drag from workspace rail or toggle here — macOS 27 Siri Liquid Glass audio player</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="youtube"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Habits</div><div class="s-sub">Daily ticks with streaks</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="habits"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Breathe</div><div class="s-sub">Guided box breathing with sound</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="breathe"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Today's plan</div><div class="s-sub">Time blocks; type "Study 18:00-19:30"</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="planner"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Now (world clock hero)</div><div class="s-sub">One big city time with up to four in a row</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="worldHero"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Tide</div><div class="s-sub">Your life in days, weeks through the year</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="tide"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Your birthday</div><div class="s-sub">Used only by the Tide widget, on this device</div></div><div class="s-c"><input type="date" class="s-input" id="tideBirth" onchange="setBirthday(this.value)"></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Almanac</div><div class="s-sub">Day of year, week, days left</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="almanac"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Pomodoro auto-cycle</div><div class="s-sub">Auto-start a break when the focus timer ends</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="pomoAuto"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Long break (minutes)</div><div class="s-sub">Used every few focus rounds</div></div><div class="s-c"><input type="number" class="s-input" min="5" max="45" value="15" data-s="pomoLong"></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Calendar week starts on</div></div><div class="s-c"><select class="s-select" data-s="weekStart"><option value="1">Monday</option><option value="0">Sunday</option></select></div></div></div></section><section class="s-pane" id="pane-workspaces"><div class="s-head"><div class="s-tile big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="16" rx="1.5"/><rect x="12" y="4" width="9" height="16" rx="2"/></svg></div><h2>Workspaces</h2></div><div class="s-cap">Add a workspace</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Name</div><div class="s-sub">Each workspace has its own apps, widgets, notes, to-dos and wallpaper</div></div><div class="s-c"><input type="text" class="s-input wide" id="wsNewName" placeholder="e.g. Study, Gaming" maxlength="24" onkeydown="if(event.key==='Enter') createWorkspaceFromSettings()"><button type="button" class="s-btn primary" onclick="createWorkspaceFromSettings()">Add</button></div></div></div><div class="s-cap">Workspaces dock</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Auto-hide workspaces rail</div><div class="s-sub">Slides away; move your mouse to the left edge to bring it back</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="wsAutoHide"><span></span></label></div></div></div><div class="s-cap">Your workspaces <span class="hint">· switch, set startup, rename, PIN-protect or delete</span></div><div class="s-card" id="wsSettingsList"></div></section><section class="s-pane" id="pane-system"><div class="s-head"><div class="s-tile big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div><h2>System</h2></div><div class="s-cap">Backup</div><div class="s-card"><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Export settings</div><div class="s-sub">Downloads a .zip with your background, fonts, text, diary, dock, and settings</div></div><div class="s-c"><button type="button" class="s-btn" onclick="exportSettings('dock')">Dock only</button><button type="button" class="s-btn" onclick="exportSettings('one')">This workspace</button><button type="button" class="s-btn primary" onclick="exportSettings('all')">Download all (.zip)</button></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Import settings</div></div><div class="s-c"><button type="button" class="s-btn" onclick="document.getElementById('importFile').click()">Choose file…</button><input type="file" id="importFile" accept=".zip,application/zip,application/json,.json" hidden onchange="importSettings(this.files[0])"></div></div></div><div class="s-cap">Widget layouts</div><div class="s-card" id="layoutSlots"></div><div class="s-cap">About</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Edition</div></div><div class="s-c"><span class="edition-pill big" id="editionPill2"></span></div></div><div class="s-row" id="founderNoRow" style="display:none"><div class="s-l"><div class="s-lab">Founder number</div><div class="s-sub">Shown on your Founders badge</div></div><div class="s-c"><input type="text" class="s-input mono" data-s="founderNo" placeholder="0001" maxlength="5"></div></div><div class="s-row"><div class="s-l"><div class="s-lab">SparkOS</div><div class="s-sub">Made by Viwin Jayaramanrani</div></div><div class="s-c"><span class="s-val static" id="aboutVer">Version 13.4</span></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Apps in dock</div></div><div class="s-c"><span class="s-val static" id="aboutApps">0</span></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Replay “Sparked”</div><div class="s-sub">Preview the full-screen update animation and banner anytime</div></div><div class="s-c"><button type="button" class="s-btn" onclick="replaySparked()">Replay</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Update log</div><div class="s-sub">See what changed in recent SparkOS builds</div></div><div class="s-c"><button type="button" class="s-btn" id="updLogBtn" onclick="toggleUpdateLog()">View log</button></div></div><div class="upd-log" id="updLogBody"></div></div><div class="s-cap">Lock &amp; privacy</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Require unlock</div><div class="s-sub">Show a PIN lock when SparkOS opens (and when you lock it)</div></div><div class="s-c"><label class="sw"><input type="checkbox" id="lockEnabled" onchange="toggleLockEnabled(this.checked)"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Auto-lock after inactivity</div><div class="s-sub">Lock SparkOS automatically when idle (requires PIN)</div></div><div class="s-c"><select class="s-select" data-s="autoLockMins"><option value="0">Off</option><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Set / change PIN</div><div class="s-sub">4 digits · stored only on this device as a hash</div></div><div class="s-c"><button type="button" class="s-btn primary" onclick="promptSetPin()">Set PIN…</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Touch ID / Face ID (Default)</div><div class="s-sub">Prompts Touch ID / Face ID automatically first when unlocking SparkOS or protected workspaces</div></div><div class="s-c"><button type="button" class="s-btn" id="bioSetupBtn" onclick="setupBiometric()">Set up…</button><button type="button" class="s-btn danger" id="bioClearBtn" style="display:none" onclick="clearBiometric()">Remove</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Lock now</div></div><div class="s-c"><button type="button" class="s-btn" onclick="lockSparkOS()">Lock SparkOS</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Quick Hide (⌘⇧H)</div><div class="s-sub">Instantly switch to an unlocked workspace or hide widgets; press again to restore</div></div><div class="s-c"><button type="button" class="s-btn" onclick="toggleQuickHide()">Quick Hide</button></div></div></div><div class="s-cap">Danger zone</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Reset everything</div><div class="s-sub">Erases all apps and settings</div></div><div class="s-c"><button type="button" class="s-btn danger" onclick="resetSystemData()">Reset SparkOS…</button></div></div></div></section></main>
+</section><section class="s-pane" id="pane-widgets"><div class="s-head"><div class="s-tile big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg></div><h2>Widgets</h2></div><div class="s-cap">On the desktop</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Virtual Notebook</div><div class="s-sub">Multi-page lined notebook saved per workspace</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="notebook"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Quick Notes</div><div class="s-sub">A sticky note that saves as you type</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="notes"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Focus Timer</div><div class="s-sub">Pomodoro-style countdown with a chime</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="timer"><span></span></label></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">To-do list</div><div class="s-sub">Tick tasks off; saved on this device</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="todo"><span></span></label></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Quote of the day</div><div class="s-sub">A little nudge to start the day</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="quote"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Calendar</div><div class="s-sub">Month view with today highlighted</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="calendar"><span></span></label></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Weather</div><div class="s-sub">Search a city for the current conditions</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="weather"><span></span></label></div></div><div class="s-row" data-tier="2"><div class="s-l"><div class="s-lab">World clock</div><div class="s-sub">Time in up to 4 places around the world</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="world"><span></span></label></div></div><div class="s-row" data-tier="2"><div class="s-l"><div class="s-lab">World clock places</div><div class="s-sub">Comma-separated IANA zones, e.g. Europe/Paris, Asia/Dubai · Founders: up to 8 · up to 8 on Founders</div></div><div class="s-c"><input type="text" class="s-input wide" data-s="zones" placeholder="America/New_York, Europe/London"></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Stopwatch</div><div class="s-sub">With lap times</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="stopwatch"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Widget layout</div><div class="s-sub">Drag any widget to move it anywhere. Double-click a widget’s title to send it back.</div></div><div class="s-c"><button type="button" class="s-btn" onclick="resetWidgetLayout()">Reset layout</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Text sizes</div><div class="s-sub">Right-click any widget, or the clock, to change its title and text size separately.</div></div><div class="s-c"><button type="button" class="s-btn" onclick="resetTextSizes()">Reset text sizes</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Video player</div><div class="s-sub">Any MP4 / WebM file or link, plus YouTube</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="youtube"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Habits</div><div class="s-sub">Daily ticks with streaks</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="habits"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Breathe</div><div class="s-sub">Guided box breathing with sound</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="breathe"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Today's plan</div><div class="s-sub">Time blocks; type "Study 18:00-19:30"</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="planner"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Now (world clock hero)</div><div class="s-sub">One big city time with up to four in a row</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="worldHero"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Tide</div><div class="s-sub">Your life in days, weeks through the year</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="tide"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Your birthday</div><div class="s-sub">Used only by the Tide widget, on this device</div></div><div class="s-c"><input type="date" class="s-input" id="tideBirth" onchange="setBirthday(this.value)"></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Almanac</div><div class="s-sub">Day of year, week, days left</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="almanac"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Pomodoro auto-cycle</div><div class="s-sub">Auto-start a break when the focus timer ends</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="pomoAuto"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Long break (minutes)</div><div class="s-sub">Used every few focus rounds</div></div><div class="s-c"><input type="number" class="s-input" min="5" max="45" value="15" data-s="pomoLong"></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Calendar week starts on</div></div><div class="s-c"><select class="s-select" data-s="weekStart"><option value="1">Monday</option><option value="0">Sunday</option></select></div></div></div></section><section class="s-pane" id="pane-workspaces"><div class="s-head"><div class="s-tile big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="16" rx="1.5"/><rect x="12" y="4" width="9" height="16" rx="2"/></svg></div><h2>Workspaces</h2></div><div class="s-cap">Add a workspace</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Name</div><div class="s-sub">Each workspace has its own apps, widgets, notes, to-dos and wallpaper</div></div><div class="s-c"><input type="text" class="s-input wide" id="wsNewName" placeholder="e.g. Study, Gaming" maxlength="24" onkeydown="if(event.key==='Enter') createWorkspaceFromSettings()"><button type="button" class="s-btn primary" onclick="createWorkspaceFromSettings()">Add</button></div></div></div><div class="s-cap">Workspaces dock</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Auto-hide workspaces rail</div><div class="s-sub">Slides away; move your mouse to the left edge to bring it back</div></div><div class="s-c"><label class="sw"><input type="checkbox" data-s="wsAutoHide"><span></span></label></div></div></div><div class="s-cap">Your workspaces <span class="hint">· switch, set startup, rename, PIN-protect or delete</span></div><div class="s-card" id="wsSettingsList"></div></section><section class="s-pane" id="pane-system"><div class="s-head"><div class="s-tile big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div><h2>System</h2></div><div class="s-cap">Backup</div><div class="s-card"><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Export settings</div><div class="s-sub">Downloads a .zip with your background, fonts, text, diary, dock, and settings</div></div><div class="s-c"><button type="button" class="s-btn" onclick="exportSettings('dock')">Dock only</button><button type="button" class="s-btn" onclick="exportSettings('one')">This workspace</button><button type="button" class="s-btn primary" onclick="exportSettings('all')">Download all (.zip)</button></div></div><div class="s-row" data-tier="1"><div class="s-l"><div class="s-lab">Import settings</div></div><div class="s-c"><button type="button" class="s-btn" onclick="document.getElementById('importFile').click()">Choose file…</button><input type="file" id="importFile" accept=".zip,application/zip,application/json,.json" hidden onchange="importSettings(this.files[0])"></div></div></div><div class="s-cap">Widget layouts</div><div class="s-card" id="layoutSlots"></div><div class="s-cap">About</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Edition</div></div><div class="s-c"><span class="edition-pill big" id="editionPill2"></span></div></div><div class="s-row" id="founderNoRow" style="display:none"><div class="s-l"><div class="s-lab">Founder number</div><div class="s-sub">Shown on your Founders badge</div></div><div class="s-c"><input type="text" class="s-input mono" data-s="founderNo" placeholder="0001" maxlength="5"></div></div><div class="s-row"><div class="s-l"><div class="s-lab">SparkOS</div><div class="s-sub">Made by Viwin Jayaramanrani</div></div><div class="s-c"><span class="s-val static" id="aboutVer">Version 13.4</span></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Apps in dock</div></div><div class="s-c"><span class="s-val static" id="aboutApps">0</span></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Replay “Sparked”</div><div class="s-sub">Preview the full-screen update animation and banner anytime</div></div><div class="s-c"><button type="button" class="s-btn" onclick="replaySparked()">Replay</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Update log</div><div class="s-sub">See what changed in recent SparkOS builds</div></div><div class="s-c"><button type="button" class="s-btn" id="updLogBtn" onclick="toggleUpdateLog()">View log</button></div></div><div class="upd-log" id="updLogBody"></div></div><div class="s-cap">Lock &amp; privacy</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Require unlock</div><div class="s-sub">Show a PIN lock when SparkOS opens (and when you lock it)</div></div><div class="s-c"><label class="sw"><input type="checkbox" id="lockEnabled" onchange="toggleLockEnabled(this.checked)"><span></span></label></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Auto-lock after inactivity</div><div class="s-sub">Lock SparkOS automatically when idle (requires PIN)</div></div><div class="s-c"><select class="s-select" data-s="autoLockMins"><option value="0">Off</option><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Set / change PIN</div><div class="s-sub">4 digits · stored only on this device as a hash</div></div><div class="s-c"><button type="button" class="s-btn primary" onclick="promptSetPin()">Set PIN…</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Touch ID / Face ID (Default)</div><div class="s-sub">Prompts Touch ID / Face ID automatically first when unlocking SparkOS or protected workspaces</div></div><div class="s-c"><button type="button" class="s-btn" id="bioSetupBtn" onclick="setupBiometric()">Set up…</button><button type="button" class="s-btn danger" id="bioClearBtn" style="display:none" onclick="clearBiometric()">Remove</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Lock now</div></div><div class="s-c"><button type="button" class="s-btn" onclick="lockSparkOS()">Lock SparkOS</button></div></div><div class="s-row"><div class="s-l"><div class="s-lab">Quick Hide (⌘⇧H)</div><div class="s-sub">Instantly switch to an unlocked workspace or hide widgets; press again to restore</div></div><div class="s-c"><button type="button" class="s-btn" onclick="toggleQuickHide()">Quick Hide</button></div></div></div><div class="s-cap">Danger zone</div><div class="s-card"><div class="s-row"><div class="s-l"><div class="s-lab">Reset everything</div><div class="s-sub">Erases all apps and settings</div></div><div class="s-c"><button type="button" class="s-btn danger" onclick="resetSystemData()">Reset SparkOS…</button></div></div></div></section></main>
         </div>
     </div>
     <script>
@@ -1503,8 +1335,8 @@
         christmas: ['none', 'snow', 'stars', 'fireflies', 'embers', 'petals', 'sparkles', 'ornaments']
     };
     const WIDGETS_BY = {
-        standard: ['notes', 'notebook', 'timer', 'calendar', 'youtube'],
-        beta: ['notes', 'notebook', 'timer', 'calendar', 'todo', 'quote', 'weather', 'stopwatch', 'youtube'],
+        standard: ['notes', 'notebook', 'timer', 'calendar'],
+        beta: ['notes', 'notebook', 'timer', 'calendar', 'todo', 'quote', 'weather', 'stopwatch'],
         christmas: ['notes', 'notebook', 'timer', 'calendar', 'todo', 'quote', 'weather']
     };
     const PRESETS_BY = {
@@ -5364,7 +5196,7 @@ function reloadVisualIcons() {
         }
         syncLockUI();
     }
-    const SPARKOS_VERSION = '13.4';
+    const SPARKOS_VERSION = '13.5';
     const LAST_VER_KEY = 'viwinos_last_version';
     let pendingUpdateCheck = false;
     let updTimer = null;
@@ -5440,16 +5272,15 @@ function reloadVisualIcons() {
         });
     }
         const UPD_LOG = [
-        { ver: '13.4', latest: true, items: [
-            'Now Playing: rebuilt as a clean Liquid Glass audio player with ambient soundscapes, Live Wallpaper audio control, and local audio files (no video drop or link box).',
-            'Workspace Button & Animation: kept the Now Playing button in the workspace rail, removed the rainbow colors, and added a clean Liquid Glass pulse & spring drag animation.',
-            'Consistent Home Screen Title & Theme Tip: safe side margins, Title layout option (Wrap cleanly vs. Single-line auto-fit), and Settings → Themes update tip.'
+        { ver: '13.5', latest: true, items: [
+            'Consistent Home Screen Title: safe side margins and a new Title layout option (Wrap cleanly vs. Single-line auto-fit) keep long titles aligned on Chrome & Safari without overlapping the workspace rail.'
+        ]},
+        { ver: '13.4', items: [
+            'The video widget now plays any video: MP4 / WebM / OGG / MOV files, blob and data URLs, YouTube links, or a file you drag straight onto it.',
+            'Controls are just three buttons — rewind 10s, play / pause, forward 10s — in the style of the macOS player.'
         ]},
         { ver: '13.3', items: [
             'YouTube player fix: embedded playback now uses youtube-nocookie with a proper referrer policy, and a new Open button plays the video in your browser when SparkOS is opened as a local file.'
-        ]},
-        { ver: '13.2', items: [
-            'Added a player widget with play / pause, skip 10 seconds, volume, and recent history.'
         ]}
     ];
     function renderUpdateLog() {
@@ -5771,251 +5602,140 @@ function reloadVisualIcons() {
     }
 
 
-    /* ===================== macOS 27 Siri Now Playing widget ===================== */
-    const NOW_TRACKS = [
-        { id: 'rain', title: 'Midnight Rain', sub: 'SparkOS Ambient', kind: 'synth' },
-        { id: 'waves', title: 'Ocean Drift', sub: 'SparkOS Ambient', kind: 'synth' },
-        { id: 'pad', title: 'Warm Lo-Fi Pad', sub: 'SparkOS Focus', kind: 'synth' },
-        { id: 'livewall', title: 'Live Wallpaper Audio', sub: 'Desktop Background', kind: 'livewall' }
-    ];
-    let nowState = { idx: 0, playing: false, vol: 0.75, customUrl: '', customName: '', ctx: null, gain: null, stopFn: null, raf: null };
-    let nowAudioEl = null;
-
-    function nowCurrentTrack() {
-        if (nowState.customUrl) return { id: 'local', title: nowState.customName || 'Local Audio', sub: 'Local File', kind: 'audio' };
-        return NOW_TRACKS[nowState.idx % NOW_TRACKS.length];
+    /* ===================== universal video player widget ===================== */
+    const VID_HIST_KEY = 'spark67_vid_history';
+    let ytState = { id: '', kind: '', playing: false, vol: 80, src: '' };
+    function vidHist() { return j67(VID_HIST_KEY, []) || []; }
+    function vidSaveHist(src, title) {
+        const h = vidHist().filter(x => x.src !== src);
+        h.unshift({ src, title: title || src.split('/').pop() || src, at: Date.now() });
+        s67(VID_HIST_KEY, h.slice(0, 8));
+        ytRenderHistory();
     }
-    function nowFormatTime(s) {
-        s = Math.max(0, Math.floor(s || 0));
-        return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    function ytRenderHistory() {
+        const box = document.getElementById('ytHistory'); if (!box) return;
+        const h = vidHist();
+        box.innerHTML = h.length ? h.map((v, i) => '<div onclick="vidPlayHistory(' + i + ')" title="' + esc67(v.src) + '">▶ ' + esc67(v.title) + '</div>').join('') : '';
     }
-    function nowSyncUI() {
-        const w = document.getElementById('ytWidget');
-        const tEl = document.getElementById('nowTitle');
-        const sEl = document.getElementById('nowSub');
-        const fill = document.getElementById('nowProgFill');
-        const tr = nowCurrentTrack();
-        if (w) w.classList.toggle('now-playing', !!nowState.playing);
-        if (tEl) tEl.textContent = tr.title;
-        if (sEl) {
-            if (tr.kind === 'audio' && nowAudioEl && isFinite(nowAudioEl.duration) && nowAudioEl.duration > 0) {
-                sEl.textContent = (nowState.playing ? 'Playing' : 'Paused') + ' · ' + nowFormatTime(nowAudioEl.currentTime) + ' / ' + nowFormatTime(nowAudioEl.duration);
-                if (fill) fill.style.width = Math.min(100, (nowAudioEl.currentTime / nowAudioEl.duration) * 100).toFixed(1) + '%';
-            } else if (tr.kind === 'livewall') {
-                const lwv = document.getElementById('liveWallVideo');
-                const hasWall = !!(lwv && lwv.src && lwv.style.display !== 'none');
-                sEl.textContent = hasWall ? (nowState.playing ? 'Playing Wallpaper Audio' : 'Paused') : 'No live video wallpaper active';
-                if (fill) fill.style.width = (hasWall && lwv.duration) ? ((lwv.currentTime / lwv.duration) * 100).toFixed(1) + '%' : (nowState.playing ? '62%' : '0%');
-            } else {
-                sEl.textContent = tr.sub + ' · ' + (nowState.playing ? 'Playing' : 'Ready');
-                if (fill) fill.style.width = nowState.playing ? '100%' : '0%';
+    function vidPlayHistory(i) { const h = vidHist()[i]; if (h) vidLoad(h.src, h.title); }
+    function ytParse(raw) {
+        const t = String(raw || '').trim();
+        if (!t) return '';
+        let m = t.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/)([A-Za-z0-9_-]{11})/);
+        if (m) return m[1];
+        if (/^[A-Za-z0-9_-]{11}$/.test(t)) return t;
+        return '';
+    }
+    function vidIsDirect(t) { return /\.(mp4|webm|ogv|ogg|m4v|mov)(\?|#|$)/i.test(t) || /^blob:/.test(t) || /^data:video\//.test(t); }
+    function vidLoad(src, title) {
+        const v = document.getElementById('vidEl'), f = document.getElementById('ytFrame'), now = document.getElementById('ytNow');
+        const ytId = ytParse(src);
+        if (ytId) {
+            ytState.kind = 'yt'; ytState.id = ytId; ytState.playing = true;
+            if (v) { v.pause(); v.removeAttribute('src'); v.style.display = 'none'; }
+            if (f) {
+                f.style.display = 'block';
+                const origin = (location.origin && location.origin !== 'null') ? '&origin=' + encodeURIComponent(location.origin) : '';
+                f.src = 'https://www.youtube-nocookie.com/embed/' + ytId + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1' + origin;
             }
-        }
-    }
-    function nowStopSynth() {
-        if (nowState.stopFn) { try { nowState.stopFn(); } catch (e) {} nowState.stopFn = null; }
-    }
-    function nowStartSynth(kind) {
-        nowStopSynth();
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        if (!nowState.ctx) nowState.ctx = new AC();
-        if (nowState.ctx.state === 'suspended') nowState.ctx.resume().catch(() => {});
-        const ctx = nowState.ctx;
-        const master = ctx.createGain();
-        master.gain.value = nowState.vol * 0.28;
-        master.connect(ctx.destination);
-        nowState.gain = master;
-
-        if (kind === 'pad') {
-            const freqs = [220, 277.18, 329.63, 415.30];
-            const oscs = freqs.map(f => {
-                const o = ctx.createOscillator(), g = ctx.createGain();
-                o.type = 'sine'; o.frequency.value = f; g.gain.value = 0.16;
-                o.connect(g); g.connect(master); o.start();
-                return o;
-            });
-            nowState.stopFn = () => { oscs.forEach(o => { try { o.stop(); o.disconnect(); } catch (e) {} }); master.disconnect(); };
+            if (now) now.textContent = title || ('YouTube · ' + ytId);
+        } else if (vidIsDirect(src)) {
+            ytState.kind = 'file'; ytState.id = ''; ytState.playing = true; ytState.src = src;
+            if (f) { f.style.display = 'none'; f.src = 'about:blank'; }
+            if (v) { v.style.display = 'block'; v.src = src; v.play().catch(() => {}); }
+            if (now) now.textContent = title || (src.split('/').pop() || 'Video');
         } else {
-            const len = ctx.sampleRate * 2;
-            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-            const data = buf.getChannelData(0);
-            let lastOut = 0;
-            for (let i = 0; i < len; i++) {
-                const white = Math.random() * 2 - 1;
-                lastOut = (lastOut + 0.03 * white) / 1.03;
-                data[i] = kind === 'waves' ? lastOut * 2.4 : (white * 0.18 + lastOut * 1.4);
-            }
-            const srcNode = ctx.createBufferSource();
-            srcNode.buffer = buf; srcNode.loop = true;
-            const filt = ctx.createBiquadFilter();
-            filt.type = 'lowpass';
-            filt.frequency.value = kind === 'waves' ? 420 : 1200;
-            srcNode.connect(filt); filt.connect(master); srcNode.start();
-            nowState.stopFn = () => { try { srcNode.stop(); srcNode.disconnect(); filt.disconnect(); master.disconnect(); } catch (e) {} };
+            toast('That link is not a video file or a YouTube link');
+            return false;
         }
+        ytUpdateButton();
+        vidSaveHist(src, title);
+        return true;
     }
-    function nowPauseAll() {
-        nowStopSynth();
-        if (nowAudioEl) nowAudioEl.pause();
-        const lwv = document.getElementById('liveWallVideo');
-        if (lwv && nowCurrentTrack().kind === 'livewall') lwv.muted = true;
-        nowState.playing = false;
-        nowSyncUI();
+    function ytPlay() {
+        if (needsHomeEditPin()) { requireHomeEditPin(ytPlay); return; }
+        const inp = document.getElementById('ytInput');
+        const raw = inp && inp.value.trim();
+        if (!raw) { toast('Paste a video link first'); return; }
+        if (vidLoad(raw)) inp.value = '';
     }
-    function nowPlayCurrent() {
-        const tr = nowCurrentTrack();
-        nowStopSynth();
-        if (tr.kind === 'audio') {
-            if (!nowAudioEl) return;
-            nowAudioEl.volume = nowState.vol;
-            nowAudioEl.play().then(() => { nowState.playing = true; nowSyncUI(); }).catch(() => { toast('Click Play again to start audio'); });
-        } else if (tr.kind === 'livewall') {
-            const lwv = document.getElementById('liveWallVideo');
-            if (!lwv || !lwv.src || lwv.style.display === 'none') {
-                toast('No live video wallpaper active — switching track');
-                nowState.idx = 0;
-                nowPlayCurrent();
-                return;
-            }
-            lwv.muted = false; lwv.volume = nowState.vol;
-            lwv.play().catch(() => {});
-            nowState.playing = true;
-            nowSyncUI();
-        } else {
-            if (nowAudioEl) nowAudioEl.pause();
-            nowStartSynth(tr.id);
-            nowState.playing = true;
-            nowSyncUI();
+    function ytUpdateButton() {
+        const b = document.getElementById('ytPlayBtn'); if (!b) return;
+        b.classList.toggle('paused', !ytState.playing);
+    }
+    function ytPost(fn, args) {
+        const f = document.getElementById('ytFrame');
+        if (!f || !f.contentWindow) return;
+        try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: args || [] }), '*'); } catch (e) {}
+    }
+    function ytToggle() {
+        const v = document.getElementById('vidEl');
+        if (ytState.kind === 'file' && v && v.src) {
+            if (v.paused) { v.play().catch(() => {}); ytState.playing = true; }
+            else { v.pause(); ytState.playing = false; }
+            ytUpdateButton(); return;
         }
+        if (!ytState.id) { toast('Load a video first'); return; }
+        ytState.playing = !ytState.playing;
+        ytPost(ytState.playing ? 'playVideo' : 'pauseVideo');
+        ytUpdateButton();
     }
-    function nowToggle() {
-        if (nowState.playing) nowPauseAll();
-        else nowPlayCurrent();
+    function ytPrev() {
+        const v = document.getElementById('vidEl');
+        if (ytState.kind === 'file' && v && v.src) { v.currentTime = Math.max(0, v.currentTime - 10); return; }
+        ytPost('seekTo', [Math.max(0, (ytState.time || 0) - 10), true]);
     }
-    function nowPrev() {
-        nowState.customUrl = ''; nowState.customName = '';
-        nowState.idx = (nowState.idx - 1 + NOW_TRACKS.length) % NOW_TRACKS.length;
-        if (nowState.playing) nowPlayCurrent(); else nowSyncUI();
+    function ytNext() {
+        const v = document.getElementById('vidEl');
+        if (ytState.kind === 'file' && v && v.src) { v.currentTime = Math.min(v.duration || 1e9, v.currentTime + 10); return; }
+        ytPost('seekTo', [(ytState.time || 0) + 10, true]);
     }
-    function nowNext() {
-        nowState.customUrl = ''; nowState.customName = '';
-        nowState.idx = (nowState.idx + 1) % NOW_TRACKS.length;
-        if (nowState.playing) nowPlayCurrent(); else nowSyncUI();
+    function ytVolume(delta) {
+        ytState.vol = Math.max(0, Math.min(100, ytState.vol + delta));
+        ytPost('setVolume', [ytState.vol]);
     }
-    function nowSetVol(v) {
-        nowState.vol = Math.max(0, Math.min(1, Number(v) / 100));
-        if (nowState.gain) nowState.gain.gain.value = nowState.vol * 0.28;
-        if (nowAudioEl) nowAudioEl.volume = nowState.vol;
-        const lwv = document.getElementById('liveWallVideo');
-        if (lwv && !lwv.muted) lwv.volume = nowState.vol;
+    function ytOpenInBrowser() {
+        if (ytState.kind === 'yt' && ytState.id) { window.open('https://www.youtube.com/watch?v=' + ytState.id, '_blank', 'noopener'); return; }
+        if (ytState.src) { window.open(ytState.src, '_blank', 'noopener'); return; }
+        toast('Load a video first');
     }
-    function nowSeek(e) {
-        if (!nowAudioEl || !nowAudioEl.duration) return;
-        const box = document.getElementById('nowProg'); if (!box) return;
-        const r = box.getBoundingClientRect();
-        const pct = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
-        nowAudioEl.currentTime = pct * nowAudioEl.duration;
-        nowSyncUI();
+    function ytClear() {
+        const v = document.getElementById('vidEl'), f = document.getElementById('ytFrame'), now = document.getElementById('ytNow');
+        if (v) { v.pause(); v.removeAttribute('src'); v.style.display = 'none'; }
+        if (f) { f.style.display = 'none'; f.src = 'about:blank'; }
+        ytState = { id: '', kind: '', playing: false, vol: ytState.vol, src: '' };
+        if (now) now.textContent = 'Drop a video or paste a link';
+        ytUpdateButton();
     }
-    function nowLoadLocal(file) {
+    function vidLocalFile(file) {
         if (!file) return;
-        if (!nowAudioEl) {
-            nowAudioEl = new Audio();
-            nowAudioEl.addEventListener('timeupdate', nowSyncUI);
-            nowAudioEl.addEventListener('ended', () => { nowState.playing = false; nowSyncUI(); });
-        }
-        nowState.customUrl = URL.createObjectURL(file);
-        nowState.customName = file.name.replace(/\.[^.]+$/, '');
-        nowAudioEl.src = nowState.customUrl;
-        nowPlayCurrent();
-    }
-    function pulseSiriEdge(ms) {
-        const g = document.getElementById('siriEdgeGlow'); if (!g) return;
-        g.classList.add('active');
-        clearTimeout(window._siriPulseT);
-        window._siriPulseT = setTimeout(() => g.classList.remove('active'), ms || 1100);
-    }
-    function summonNowPlayerAt(x, y) {
-        const el = document.getElementById('ytWidget'); if (!el) return;
-        if (!settings.youtube) { settings.youtube = true; saveSettings(); applySettings(); syncControls(); }
-        el.style.display = 'flex';
-        if (typeof x === 'number' && typeof y === 'number') {
-            const w = Math.max(260, el.offsetWidth || 280);
-            const fx = Math.max(0.06, Math.min(0.92, (x - w / 2) / Math.max(1, innerWidth)));
-            const fy = Math.max(0.06, Math.min(0.82, (y - 36) / Math.max(1, innerHeight)));
-            const p = { fx, fy, w };
-            wpos.ytWidget = p;
-            placeFree(el, p);
-            saveWpos();
-        }
-        el.classList.remove('siri-pop-in'); void el.offsetWidth; el.classList.add('siri-pop-in');
-        pulseSiriEdge(950);
-    }
-    function initNowWorkspaceDrag() {
-        const btn = document.getElementById('wsNowBtn');
-        const glow = document.getElementById('siriEdgeGlow');
-        const ghost = document.getElementById('nowDragGhost');
-        if (!btn || !glow || !ghost) return;
-        let drag = null;
-        btn.addEventListener('pointerdown', e => {
-            if (e.button !== 0) return;
-            e.preventDefault();
-            drag = { sx: e.clientX, sy: e.clientY, lx: e.clientX, moved: false };
-            try { btn.setPointerCapture(e.pointerId); } catch (err) {}
-        });
-        btn.addEventListener('pointermove', e => {
-            if (!drag) return;
-            const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
-            if (!drag.moved && Math.hypot(dx, dy) > 8) {
-                drag.moved = true;
-                glow.classList.add('active');
-                ghost.classList.add('show');
-            }
-            if (drag.moved) {
-                const vx = Math.max(-14, Math.min(14, (e.clientX - drag.lx) * 0.45));
-                const sc = e.clientX > 92 ? 1.0 : 0.86;
-                ghost.style.transform = 'translate3d(' + (e.clientX - 112) + 'px,' + (e.clientY - 28) + 'px,0) scale(' + sc + ') rotate(' + (vx * 0.35).toFixed(1) + 'deg)';
-                drag.lx = e.clientX;
-            }
-        });
-        const finishDrag = e => {
-            if (!drag) return;
-            const wasMoved = drag.moved;
-            const dist = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy);
-            drag = null;
-            ghost.classList.remove('show');
-            ghost.style.transform = 'translate3d(-999px,-999px,0) scale(0.8)';
-            if (wasMoved && dist > 48 && e.clientX > 84) {
-                summonNowPlayerAt(e.clientX, e.clientY);
-                toast('Now Playing opened');
-            } else if (!wasMoved) {
-                glow.classList.remove('active');
-                settings.youtube = !settings.youtube;
-                saveSettings(); applySettings(); syncControls();
-                if (settings.youtube) {
-                    const el = document.getElementById('ytWidget');
-                    if (el) { el.classList.remove('siri-pop-in'); void el.offsetWidth; el.classList.add('siri-pop-in'); }
-                    pulseSiriEdge(900);
-                }
-            } else {
-                glow.classList.remove('active');
-            }
-        };
-        btn.addEventListener('pointerup', finishDrag);
-        btn.addEventListener('pointercancel', finishDrag);
+        const url = URL.createObjectURL(file);
+        vidLoad(url, file.name);
     }
     function initYt() {
-        nowSyncUI();
-        initNowWorkspaceDrag();
-        const yw = document.getElementById('ytWidget');
-        if (yw) {
-            yw.addEventListener('pointermove', e => {
-                const r = yw.getBoundingClientRect();
-                yw.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-                yw.style.setProperty('--my', (e.clientY - r.top) + 'px');
-            }, { passive: true });
+        ytRenderHistory();
+        const stage = document.querySelector('#ytWidget .yt-stage');
+        const v = document.getElementById('vidEl');
+        if (v) {
+            v.addEventListener('play', () => { ytState.playing = true; ytUpdateButton(); });
+            v.addEventListener('pause', () => { ytState.playing = false; ytUpdateButton(); });
+            v.addEventListener('timeupdate', () => { ytState.time = v.currentTime; });
         }
+        if (stage) {
+            ['dragenter', 'dragover'].forEach(ev => stage.addEventListener(ev, e => { e.preventDefault(); stage.style.outline = '2px solid var(--accent)'; }));
+            ['dragleave', 'drop'].forEach(ev => stage.addEventListener(ev, () => { stage.style.outline = ''; }));
+            stage.addEventListener('drop', e => {
+                e.preventDefault();
+                const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                if (f) { vidLocalFile(f); return; }
+                const t = e.dataTransfer && e.dataTransfer.getData('text');
+                if (t) vidLoad(t);
+            });
+            stage.addEventListener('click', () => { if (!ytState.kind) document.getElementById('ytInput').focus(); });
+        }
+        const hint = document.getElementById('ytHint');
+        if (hint && location.protocol === 'file:') hint.textContent = 'Local file: YouTube links open in a new tab. MP4/WebM files play here.';
+        ytUpdateButton();
     }
 
     </script>
